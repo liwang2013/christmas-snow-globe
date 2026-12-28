@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Snow Globe · Eight AI models, sixteen globes to shake</title>
+<meta name="description" content="A visual LLM benchmark: eight models each built a living 3D Christmas snow globe from one prompt, then revised it. Play with all sixteen in your browser.">
+<meta name="theme-color" content="#0a1428">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christmas Snow Globe · Eight AI models, sixteen globes to shake">
+<meta property="og:description" content="One prompt, eight models, sixteen living 3D snow globes. Shake them, change the weather and compare them side by side.">
+<meta property="og:url" content="https://liwang2013.github.io/christmas-snow-globe/">
+<meta property="og:image" content="https://liwang2013.github.io/christmas-snow-globe/screenshots/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 25h20l2 6H4z' fill='%238a4b25'/%3E%3Ccircle cx='16' cy='14' r='13' fill='%231d3f73' stroke='%23dcebff' stroke-width='1.5'/%3E%3Cpath d='M16 4l6 9h-3l4 7H9l4-7h-3z' fill='%2326a269'/%3E%3Cpath d='M5 20q11-3 22 0-4 7-11 7T5 20z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a1428;--bg2:#16284a;--panel:#111f3a;--line:rgba(214,226,255,.18);
+  --ink:#f4f1e8;--mute:#adbad3;--accent:#f0c66b;--btn:#f0c66b;--btnInk:#231703;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+[data-mood=blizzard]{--bg:#1d2833;--bg2:#3a4c5c;--panel:#263441;--ink:#f1f5f8;--mute:#b9c7d2}
+[data-mood=morning]{--bg:#f6ddd1;--bg2:#fbd0c0;--panel:#fff5ee;--line:rgba(94,40,60,.2);--ink:#3b1c30;--mute:#74505f;--accent:#a3252f;--btn:#a3252f;--btnInk:#fff}
+[data-mood=noon]{--bg:#d3e8f8;--bg2:#9fcdf0;--panel:#f7fbff;--line:rgba(16,56,94,.2);--ink:#0f2d49;--mute:#41617f;--accent:#a3252f;--btn:#a3252f;--btnInk:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden;transition:background-color .9s,color .9s}
+a{color:var(--accent);text-underline-offset:3px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+/* falling snow stays behind the content; a shake throws snow in front of it */
+#snow,#burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#burst{z-index:15}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--accent)}
+nav .brand{font:500 19px var(--serif);margin-right:auto;white-space:nowrap}
+#lang{border:1px solid var(--line);border-radius:99px;background:none;padding:4px 14px;font-size:14px;white-space:nowrap}
+#lang:hover{border-color:var(--accent)}
+
+/* hero */
+#hero{position:relative;min-height:max(100svh,680px);overflow:hidden;padding:146px 0 136px;display:grid;align-items:center;}
+#hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 8% 78%,rgba(240,170,90,.17) 0 30px,transparent 84px),radial-gradient(circle at 93% 30%,rgba(240,170,90,.15) 0 44px,transparent 112px),radial-gradient(circle at 45% 88%,rgba(214,80,80,.13) 0 22px,transparent 66px),radial-gradient(ellipse 75% 80% at 70% 45%,var(--bg2),transparent)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center}
+h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;letter-spacing:-.015em}
+:lang(zh-CN) h1{word-break:keep-all;line-height:1.1;letter-spacing:0}
+.lede{font-size:clamp(17px,1.5vw,20px);max-width:31em;margin:22px 0 30px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:10px;background:none;padding:11px 20px;font-weight:600;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--btn);color:var(--btnInk);border-color:transparent}
+
+/* string of lights: one bulb per model */
+#lights{position:absolute;inset:60px 0 auto;height:80px;z-index:2}
+#lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#lights button{position:absolute;width:44px;height:52px;margin:-6px 0 0 -22px;border:0;background:none;display:grid;justify-items:center;align-content:start}
+#lights i{width:9px;height:9px;border-radius:2px;background:#2c5a41}
+#lights b{width:18px;height:26px;margin-top:-1px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:var(--c);opacity:.6;transition:opacity .4s,box-shadow .4s,transform .4s}
+#lights button:hover b{opacity:1}
+#lights [aria-pressed=true] b{opacity:1;transform:scale(1.25);transform-origin:50% 0;box-shadow:0 0 14px 3px var(--c),0 0 46px 12px color-mix(in srgb,var(--c) 55%,transparent)}
+
+/* the globe */
+#stand{--d:min(61svh,42vw,600px);position:relative;z-index:1;width:var(--d);height:calc(var(--d)*1.13);touch-action:pan-y}
+#globe{position:absolute;inset:0 0 auto;width:var(--d);height:var(--d);border:0;border-radius:50%;overflow:hidden;background:#0c1c38;z-index:1;cursor:grab;clip-path:circle(50%)}
+#globe:active{cursor:grabbing}
+#globe img{position:absolute;height:113.6%;width:181.8%;max-width:none;left:-40.9%;top:calc(50% - 113.6%*var(--cy,.475));opacity:0;transition:opacity .9s;pointer-events:none;user-select:none}
+#globe img.on{opacity:1}
+#globe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 26% 15% at 27% 17%,rgba(255,255,255,.42),transparent 75%),radial-gradient(circle at 50% 46%,transparent 62%,rgba(226,240,255,.34) 70.5%);box-shadow:inset 0 0 0 2px rgba(235,245,255,.45)}
+#rock{position:absolute;inset:0;transform-origin:50% 96%;transition:transform .7s cubic-bezier(.3,1.9,.5,1)}
+#rock.drag{transition:none}
+#rock.shake{animation:shake .75s ease-in-out}
+@keyframes shake{15%{transform:rotate(-7deg) translateX(-14px)}32%{transform:rotate(7deg) translateX(14px)}50%{transform:rotate(-5deg) translateX(-9px)}68%{transform:rotate(4deg) translateX(7px)}84%{transform:rotate(-2deg)}}
+#base{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35))}
+#globe:focus-visible{outline:none}
+#globe:focus-visible::after{box-shadow:inset 0 0 0 5px var(--accent)}
+#plaque{position:absolute;z-index:3;left:22%;right:22%;bottom:6.4%;height:10.8%;display:grid;align-content:center;text-align:center;border-radius:5px;background:linear-gradient(170deg,#f6dd97,#c89a45);color:#2b1a05;text-decoration:none;line-height:1.2;box-shadow:0 1px 0 #fff6,0 2px 6px rgba(0,0,0,.4)}
+#plaque strong{font:600 clamp(14px,calc(var(--d)*.037),21px)/1.2 var(--serif)}
+#plaque span{font-size:clamp(12px,calc(var(--d)*.025),14px)}
+#plaque:hover{filter:brightness(1.07)}
+#hint{position:absolute;top:calc(100% + 12px);inset-inline:0;text-align:center;font-size:14px;color:var(--mute)}
+#drift{position:absolute;left:0;bottom:-1px;width:100%;height:100px;--s:#fff}
+[data-mood=night] #drift{--s:#c3d2f0}[data-mood=blizzard] #drift{--s:#cdd8e1}
+#drift stop:first-child{stop-color:var(--s)}#drift stop:last-child{stop-color:var(--bg)}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--panel)}
+.seg button{border:0;background:none;border-radius:9px;padding:7px 15px;font-size:14.5px;color:var(--mute);white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnInk);font-weight:600}
+
+section{padding-top:110px}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.sub{color:var(--mute);max-width:41em;margin-top:12px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:22px;margin-bottom:46px}
+
+/* cards with a cap of snow */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 30px}
+.card{position:relative;border-radius:14px;background:var(--panel);transition:background-color .9s}
+.card::before{content:"";position:absolute;z-index:1;left:-5px;right:-5px;top:-13px;height:32px;pointer-events:none;transform-origin:50% 45%;transform:scaleY(1);transition:transform 2.4s ease-out;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 32' preserveAspectRatio='none'%3E%3Cpath d='M0 17C2 6 26 8 60 6 120 1 170 4 230 2c70-3 130 4 200 2 60-2 110 0 140 3 20 2 30 3 30 10 0 8-14 8-24 5-12-3-16 5-30 5-16 0-18-9-36-9-22 0-24 12-46 12-20 0-22-10-44-10-26 0-30 6-52 6-24 0-26-10-50-9-22 1-24 13-46 13-20 0-24-12-46-12-20 0-24 7-44 7-22 0-24-8-46-7-18 1-20 9-38 9C16 27-2 27 0 17z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%;filter:drop-shadow(0 2px 2px rgba(20,40,80,.3))}
+.snowed .card::before{transform:scaleY(1.75)}
+.shot{position:relative;display:block;aspect-ratio:16/10;border-radius:14px 14px 0 0;overflow:hidden;background:#0c1c38}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.shot:hover img{transform:scale(1.035)}
+.info{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:18px 20px 20px}
+.info>div:first-child{margin-right:auto}
+.info h3{font-size:25px}
+.info small{color:var(--mute);font-size:14px}
+.info .seg button{padding:4px 12px}
+.info .btn{padding:7px 15px;font-size:15px}
+
+/* compare */
+.picks{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.picks select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}
+.picks .right{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
+#cmp{--p:50%;position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0c1c38;touch-action:pan-y}
+#cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cmp .r{clip-path:inset(0 0 0 var(--p))}
+#cmp .bar{position:absolute;inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+#cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23a3252f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E")}
+#cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+#cmp:focus-within .bar::after{outline:3px solid var(--accent)}
+.tag{position:absolute;bottom:12px;padding:4px 12px;border-radius:8px;background:rgba(6,14,30,.85);color:#fff;font-size:14px;pointer-events:none}
+.tag.a{left:12px}.tag.b{right:12px}
+#live{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#live div{position:relative;aspect-ratio:4/5;max-height:80svh;width:100%;border-radius:14px;overflow:hidden;background:#0c1c38}
+#live iframe{width:100%;height:100%;border:0;display:block}
+#live .tag{bottom:auto;top:12px;left:12px}
+[hidden]{display:none!important}
+
+/* chart */
+#chart{position:relative}
+.scroll{overflow-x:auto;border-radius:16px}
+#chartSvg{display:block;width:100%;min-width:860px;height:auto}
+#chartSvg .m{transition:opacity .2s}
+#chartSvg.dim .m:not(.on){opacity:.2}
+#chartSvg a{outline:none}
+#chartSvg a:focus-visible circle:first-child{stroke:#f0c66b;stroke-width:3}
+#tip{position:absolute;z-index:3;translate:-50% calc(-100% - 22px);padding:9px 14px;border-radius:10px;background:#fff;color:#10213c;font-size:14.5px;line-height:1.4;white-space:nowrap;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#tip b{display:block}
+.note{color:var(--mute);font-size:14.5px;margin-top:16px;max-width:60em}
+
+.changes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;list-style:none}
+.changes h3{font-size:24px;margin-bottom:8px}
+.changes p{color:var(--mute)}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:15px;background:var(--panel)}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:14px}
+tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:120px;padding:36px 0 54px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+
+@media (max-width:860px){
+  nav a:not(.brand){display:none}
+  #hero{padding:150px 0 120px}
+  #hero .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:96px}
+  #copy{order:2}
+  #stand{--d:min(80vw,46svh)}
+  .grid,.changes{grid-template-columns:minmax(0,1fr)}
+  .picks .right{margin-left:0}
+  #live{grid-template-columns:1fr}
+  #live div{aspect-ratio:1}
+}
+@media (max-width:480px){.seg button{padding:7px 11px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#snow,#burst{display:none}}
+
+/* 1280 x 640 social card, taken by scripts/screenshot.mjs */
+.card-mode nav,.card-mode #hint,.card-mode #copy .row,.card-mode #drift,.card-mode main,.card-mode footer{display:none}
+.card-mode #lights{top:0}
+.card-mode #hero{min-height:640px;height:640px;padding:70px 0 0}
+.card-mode #stand{--d:460px}
+.card-mode h1{font-size:98px}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas><canvas id="burst" aria-hidden="true"></canvas>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#hero" data-i="brand">Christmas Snow Globe</a>
+  <a href="#gallery" data-i="navGallery">Gallery</a>
+  <a href="#compare" data-i="navCompare">Compare</a>
+  <a href="#results" data-i="navResults">Results</a>
+  <a href="https://github.com/liwang2013/christmas-snow-globe">GitHub</a>
+  <button id="lang" type="button">中文</button>
+</div></nav>
+
+<header id="hero">
+  <div id="lights" role="group" aria-label="Choose a model"></div>
+  <div class="wrap">
+    <div id="copy">
+      <h1 data-i="h1">Go on, shake it.</h1>
+      <p class="lede" data-i="lede">Eight AI models each built a living snow globe from one prompt, then went back and improved it. Sixteen little Christmases, all running in your browser.</p>
+      <div class="row" style="margin-bottom:22px">
+        <a class="btn primary" href="#gallery" data-i="ctaGallery">See all the globes</a>
+        <a class="btn" href="#compare" data-i="ctaCompare">Compare v1 and v2</a>
+      </div>
+      <div class="row"><div class="seg moods" role="group" aria-label="Mood">
+        <button type="button" data-k="morning" data-i="morning">Morning</button><button type="button" data-k="noon" data-i="noon">Noon</button><button type="button" data-k="night" data-i="night">Night</button><button type="button" data-k="blizzard" data-i="blizzard">Blizzard</button>
+      </div></div>
+    </div>
+    <div id="stand">
+      <div id="rock">
+        <button id="globe" type="button" aria-label="Shake the globe and see the next model"></button>
+        <svg id="base" viewBox="0 0 600 206" aria-hidden="true">
+          <defs>
+            <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#32160a"/><stop offset=".3" stop-color="#8a4b25"/><stop offset=".55" stop-color="#6b3517"/><stop offset="1" stop-color="#260f06"/></linearGradient>
+            <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".3" stop-color="#ffe6a3"/><stop offset=".6" stop-color="#c8963c"/><stop offset="1" stop-color="#6a4512"/></linearGradient>
+          </defs>
+          <path d="M52 34Q300 92 548 34L566 172Q300 226 34 172Z" fill="url(#wood)"/>
+          <path d="M34 172Q300 226 566 172L568 184Q300 240 32 184Z" transform="translate(0 -14)" fill="url(#brass)"/>
+          <path d="M46 14Q300 76 554 14L552 38Q300 100 48 38Z" fill="url(#brass)"/>
+          <path d="M46 14Q300 76 554 14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+          <g fill="none" stroke="#e3b765" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path id="fl" d="M88 88v34M73 96l30 18M103 96l-30 18"/><path d="M512 88v34M497 96l30 18M527 96l-30 18"/></g>
+        </svg>
+        <a id="plaque" href="v2/claude-opus-5.6.html"><strong></strong><span data-i="openLive">Open this globe live</span></a>
+      </div>
+      <p id="hint" data-i="hint">Click or drag the glass. Each shake brings the next model.</p>
+    </div>
+  </div>
+  <svg id="drift" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop offset=".12"/><stop offset="1"/></linearGradient></defs><path d="M0 46C160 6 330 14 520 40s330 26 500-6 300-26 420 8v78H0z" fill="url(#fade)"/></svg>
+</header>
+
+<main>
+  <section id="gallery" class="wrap">
+    <div class="head">
+      <div><h2 data-i="gTitle">Sixteen globes</h2>
+      <p class="sub" data-i="gSub">Click a picture to open it live. Inside, press 1 to 4 for the mood, G for Santa and S to shake.</p></div>
+      <div class="row">
+        <div class="seg moods" role="group" aria-label="Mood"><button type="button" data-k="morning" data-i="morning">Morning</button><button type="button" data-k="noon" data-i="noon">Noon</button><button type="button" data-k="night" data-i="night">Night</button><button type="button" data-k="blizzard" data-i="blizzard">Blizzard</button></div>
+        <div class="seg" id="allV" role="group" aria-label="Version for all globes"><button type="button" data-v="v1" aria-pressed="false">v1</button><button type="button" data-v="v2" aria-pressed="true">v2</button></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="compare" class="wrap">
+    <div class="head"><div><h2 data-i="cTitle">Before and after</h2>
+      <p class="sub" data-i="cSub">Drag the divider to see what a second pass changed, or pick any two globes. Run them live to orbit both and call Santa to both at once.</p></div></div>
+    <div class="picks">
+      <select id="selA" aria-label="Left globe"></select>
+      <select id="selB" aria-label="Right globe"></select>
+      <div class="right">
+        <button class="btn" type="button" id="santa" data-i="santa" hidden>Call Santa to both</button>
+        <button class="btn" type="button" id="shakeBoth" data-i="shakeBoth" hidden>Shake both</button>
+        <button class="btn primary" type="button" id="run">Run both live</button>
+      </div>
+    </div>
+    <div id="cmp"><img class="l" alt=""><img class="r" alt=""><div class="bar"></div><span class="tag a"></span><span class="tag b"></span><input type="range" min="0" max="100" value="50" aria-label="Divider position"></div>
+    <div id="live" hidden></div>
+  </section>
+
+  <section class="wrap">
+    <div class="head"><div><h2 data-i="pTitle">What the second prompt asked for</h2>
+      <p class="sub"><span data-i="pSub">Both versions share one long brief: the same cabin, tree, animals, moods and rules. For v2, each model started from its own v1 code and got these additions.</span></p></div>
+      <div class="row"><a class="btn" href="https://github.com/liwang2013/christmas-snow-globe/blob/main/v1/prompt.md" data-i="p1">Read the v1 prompt</a><a class="btn" href="https://github.com/liwang2013/christmas-snow-globe/blob/main/v2/prompt.md" data-i="p2">Read the v2 prompt</a></div></div>
+    <ul class="changes">
+      <li><h3 data-i="c1t">A moon you can orbit</h3><p data-i="c1p">A solid, cratered sphere inside the glass. In v1 the moon was part of the sky, so it could vanish as the camera turned.</p></li>
+      <li><h3 data-i="c2t">Six solid clouds</h3><p data-i="c2p">Puffy meshes that drift, catch the light and darken in a blizzard, kept high enough not to hide the cabin.</p></li>
+      <li><h3 data-i="c3t">A camera that follows Santa</h3><p data-i="c3p">He stays in the picture from the click until he has delivered the gifts and taken off again.</p></li>
+      <li><h3 data-i="c4t">Tougher checks</h3><p data-i="c4p">The sleigh must miss the moon and clouds, and the surprise has to work from ten or more starting moments.</p></li>
+    </ul>
+  </section>
+
+  <section id="results" class="wrap">
+    <div class="head"><div><h2 data-i="rTitle">Time and size</h2>
+      <p class="sub" data-i="rSub">Each arrow runs from a model's first build to its revision. The v2 time covers only the revision, so shorter does not mean the model got faster.</p></div></div>
+    <div id="chart"><div class="scroll">
+<!-- chart:start -->
+<svg xmlns="http://www.w3.org/2000/svg" id="chartSvg" viewBox="0 0 1200 760" role="group" aria-labelledby="ct cd" fill="none" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">
+<title id="ct" data-i="ch_title">Time and HTML size</title><desc id="cd" data-i="ch_desc">Scatter plot of eight models. Hollow baubles are v1 builds from scratch, solid baubles are v2 revisions of the same code, and an arrow joins the two. Exact values are in the results table.</desc>
+<rect width="1200" height="760" rx="16" fill="#0e1b33"/>
+<g fill="#b9c4da"><text x="84" y="44" font-weight="600" data-i="ch_y">HTML size (KB), axis starts at 550</text>
+<text x="622" y="738" text-anchor="middle" font-weight="600" data-i="ch_x">Time (minutes)</text>
+<g transform="translate(664 38)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#b9c4da" stroke-width="3"/></g><text x="684" y="44" data-i="ch_v1">v1, built from scratch</text>
+<g transform="translate(900 38)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#b9c4da" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g><text x="920" y="44" data-i="ch_v2">v2, time spent revising v1</text>
+<path d="M84 672H1160" stroke="#fff" stroke-opacity="0.35"/>
+<path d="M84 608H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="614" text-anchor="end">600</text>
+<path d="M84 544H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 480H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="486" text-anchor="end">700</text>
+<path d="M84 416H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 352H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="358" text-anchor="end">800</text>
+<path d="M84 288H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 224H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="230" text-anchor="end">900</text>
+<path d="M84 160H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 96H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="102" text-anchor="end">1,000</text>
+<path d="M84 672v7" stroke="#fff" stroke-opacity=".35"/><text x="84" y="700" text-anchor="middle">0</text>
+<path d="M237.7 672v7" stroke="#fff" stroke-opacity=".35"/><text x="237.7" y="700" text-anchor="middle">10</text>
+<path d="M391.4 672v7" stroke="#fff" stroke-opacity=".35"/><text x="391.4" y="700" text-anchor="middle">20</text>
+<path d="M545.1 672v7" stroke="#fff" stroke-opacity=".35"/><text x="545.1" y="700" text-anchor="middle">30</text>
+<path d="M698.9 672v7" stroke="#fff" stroke-opacity=".35"/><text x="698.9" y="700" text-anchor="middle">40</text>
+<path d="M852.6 672v7" stroke="#fff" stroke-opacity=".35"/><text x="852.6" y="700" text-anchor="middle">50</text>
+<path d="M1006.3 672v7" stroke="#fff" stroke-opacity=".35"/><text x="1006.3" y="700" text-anchor="middle">60</text>
+<path d="M1160 672v7" stroke="#fff" stroke-opacity=".35"/><text x="1160" y="700" text-anchor="middle">70</text></g>
+<g class="m" data-m="claude-opus-5.6"><path d="M1099.9 153.2L260.7 141.2" stroke="#338ced" stroke-width="2" stroke-opacity=".7"/><path d="M252.7 141.1L262.7 136.2L262.6 146.2Z" fill="#338ced"/>
+<a href="v1/claude-opus-5.6.html" data-m="claude-opus-5.6" data-v="v1" aria-label="Claude Opus 5.6 v1: 67m, 955.1 KB"><circle cx="1113.9" cy="153.4" r="24" fill="transparent"/><g transform="translate(1113.9 153.4)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#338ced" stroke-width="3"/></g></a>
+<a href="v2/claude-opus-5.6.html" data-m="claude-opus-5.6" data-v="v2" aria-label="Claude Opus 5.6 v2: 9m 52s, 965.0 KB"><circle cx="235.7" cy="140.8" r="24" fill="transparent"/><g transform="translate(235.7 140.8)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#338ced" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="235.7" y="116.8" text-anchor="middle" fill="#f4f1e8" font-weight="600">Claude Opus 5.6</text></g>
+<g class="m" data-m="claude-sonnet-5.6"><path d="M792.5 388.5L259.6 379.8" stroke="#e76624" stroke-width="2" stroke-opacity=".7"/><path d="M251.6 379.7L261.7 374.9L261.6 384.9Z" fill="#e76624"/>
+<a href="v1/claude-sonnet-5.6.html" data-m="claude-sonnet-5.6" data-v="v1" aria-label="Claude Sonnet 5.6 v1: 47m, 771.3 KB"><circle cx="806.5" cy="388.7" r="24" fill="transparent"/><g transform="translate(806.5 388.7)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#e76624" stroke-width="3"/></g></a>
+<a href="v2/claude-sonnet-5.6.html" data-m="claude-sonnet-5.6" data-v="v2" aria-label="Claude Sonnet 5.6 v2: 9m 48s, 778.6 KB"><circle cx="234.6" cy="379.4" r="24" fill="transparent"/><g transform="translate(234.6 379.4)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#e76624" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="234.6" y="355.4" text-anchor="middle" fill="#f4f1e8" font-weight="600">Claude Sonnet 5.6</text></g>
+<g class="m" data-m="gpt-6.3-astra"><path d="M503.7 588.9L459.9 536.3" stroke="#00a888" stroke-width="2" stroke-opacity=".7"/><path d="M454.8 530.1L465 534.6L457.4 541Z" fill="#00a888"/>
+<a href="v1/gpt-6.3-astra.html" data-m="gpt-6.3-astra" data-v="v1" aria-label="GPT 6.3 Astra v1: 27m 53s, 606.5 KB"><circle cx="512.6" cy="599.7" r="24" fill="transparent"/><g transform="translate(512.6 599.7)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#00a888" stroke-width="3"/></g></a>
+<a href="v2/gpt-6.3-astra.html" data-m="gpt-6.3-astra" data-v="v2" aria-label="GPT 6.3 Astra v2: 23m 25s, 671.1 KB"><circle cx="443.9" cy="517.1" r="24" fill="transparent"/><g transform="translate(443.9 517.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#00a888" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="423.9" y="523.1" text-anchor="end" fill="#f4f1e8" font-weight="600">GPT 6.3 Astra</text></g>
+<g class="m" data-m="gpt-6.2-sol"><path d="M678.6 594.8L741.4 538.5" stroke="#d28e05" stroke-width="2" stroke-opacity=".7"/><path d="M747.4 533.2L743.3 543.6L736.6 536.1Z" fill="#d28e05"/>
+<a href="v1/gpt-6.2-sol.html" data-m="gpt-6.2-sol" data-v="v1" aria-label="GPT 6.2 Sol v1: 38m, 603.1 KB"><circle cx="668.1" cy="604.1" r="24" fill="transparent"/><g transform="translate(668.1 604.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#d28e05" stroke-width="3"/></g></a>
+<a href="v2/gpt-6.2-sol.html" data-m="gpt-6.2-sol" data-v="v2" aria-label="GPT 6.2 Sol v2: 43m 59s, 667.3 KB"><circle cx="760.1" cy="521.9" r="24" fill="transparent"/><g transform="translate(760.1 521.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#d28e05" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="780.1" y="527.9" text-anchor="start" fill="#f4f1e8" font-weight="600">GPT 6.2 Sol</text></g>
+<g class="m" data-m="gemini-helium"><path d="M715.5 271.8L766.1 234.2" stroke="#e24d8b" stroke-width="2" stroke-opacity=".7"/><path d="M772.6 229.5L767.5 239.4L761.6 231.4Z" fill="#e24d8b"/>
+<a href="v1/gemini-helium.html" data-m="gemini-helium" data-v="v1" aria-label="Gemini Helium v1: 40m 21s, 856.1 KB"><circle cx="704.2" cy="280.2" r="24" fill="transparent"/><g transform="translate(704.2 280.2)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#e24d8b" stroke-width="3"/></g></a>
+<a href="v2/gemini-helium.html" data-m="gemini-helium" data-v="v2" aria-label="Gemini Helium v2: 45m 41s, 903.6 KB"><circle cx="786.2" cy="219.3" r="24" fill="transparent"/><g transform="translate(786.2 219.3)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#e24d8b" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="806.2" y="225.3" text-anchor="start" fill="#f4f1e8" font-weight="600">Gemini Helium</text></g>
+<g class="m" data-m="gemini-4-neon"><path d="M609.1 327.1L495.8 293.4" stroke="#0aac23" stroke-width="2" stroke-opacity=".7"/><path d="M488.2 291.1L499.2 289.2L496.3 298.7Z" fill="#0aac23"/>
+<a href="v1/gemini-4-neon.html" data-m="gemini-4-neon" data-v="v1" aria-label="Gemini 4 Neon v1: 35m 2s, 816.3 KB"><circle cx="622.5" cy="331.1" r="24" fill="transparent"/><g transform="translate(622.5 331.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#0aac23" stroke-width="3"/></g></a>
+<a href="v2/gemini-4-neon.html" data-m="gemini-4-neon" data-v="v2" aria-label="Gemini 4 Neon v2: 25m 14s, 851.4 KB"><circle cx="471.9" cy="286.2" r="24" fill="transparent"/><g transform="translate(471.9 286.2)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#0aac23" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="451.9" y="292.2" text-anchor="end" fill="#f4f1e8" font-weight="600">Gemini 4 Neon</text></g>
+<g class="m" data-m="muse-spark-1.3"><path d="M900.1 448.1L723.8 435.9" stroke="#9887ef" stroke-width="2" stroke-opacity=".7"/><path d="M715.8 435.3L726.1 431L725.4 441Z" fill="#9887ef"/>
+<a href="v1/muse-spark-1.3.html" data-m="muse-spark-1.3" data-v="v1" aria-label="Muse Spark 1.3 v1: 54m, 724.2 KB"><circle cx="914.1" cy="449.1" r="24" fill="transparent"/><g transform="translate(914.1 449.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#9887ef" stroke-width="3"/></g></a>
+<a href="v2/muse-spark-1.3.html" data-m="muse-spark-1.3" data-v="v2" aria-label="Muse Spark 1.3 v2: 40m, 735.8 KB"><circle cx="698.9" cy="434.1" r="24" fill="transparent"/><g transform="translate(698.9 434.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#9887ef" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="698.9" y="410.1" text-anchor="middle" fill="#f4f1e8" font-weight="600">Muse Spark 1.3</text></g>
+<g class="m" data-m="grok-bot"><path d="M558.4 491L598.3 477.8" stroke="#eb6263" stroke-width="2" stroke-opacity=".7"/><path d="M605.9 475.3L597.9 483.2L594.8 473.7Z" fill="#eb6263"/>
+<a href="v1/grok-bot.html" data-m="grok-bot" data-v="v1" aria-label="Grok Bot v1: 30m, 688.0 KB"><circle cx="545.1" cy="495.4" r="24" fill="transparent"/><g transform="translate(545.1 495.4)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#eb6263" stroke-width="3"/></g></a>
+<a href="v2/grok-bot.html" data-m="grok-bot" data-v="v2" aria-label="Grok Bot v2: 35m, 707.9 KB"><circle cx="622" cy="469.9" r="24" fill="transparent"/><g transform="translate(622 469.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#eb6263" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g></a>
+<text class="name" x="642" y="483.9" text-anchor="start" fill="#f4f1e8" font-weight="600">Grok Bot</text></g>
+</svg>
+<!-- chart:end -->
+    </div><div id="tip" hidden></div></div>
+    <div class="scroll" style="margin-top:34px"><table>
+      <thead><tr><th data-i="tModel">Model</th><th data-i="tEffort">Effort</th><th class="n" data-i="tV1">v1 build time</th><th class="n" data-i="tV2">v2 revision time</th><th class="n">v1 (KB)</th><th class="n">v2 (KB)</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <p class="note" data-i="rNote">Sizes include the bundled Three.js library. 1 KB = 1,000 bytes.</p>
+  </section>
+</main>
+
+<footer><div class="wrap"><p data-i="foot">Model outputs are published unedited; only the files were renamed. An independent comparison, not affiliated with any model provider.</p></div></footer>
+
+<script>
+/* models:start */
+const MODELS = [
+ {
+  "id": "claude-opus-5.6",
+  "name": "Claude Opus 5.6",
+  "vendor": "Anthropic",
+  "effort": "xhigh",
+  "color": "#338ced",
+  "v1": {
+   "time": "67m",
+   "kb": "955.1"
+  },
+  "v2": {
+   "time": "9m 52s",
+   "kb": "965.0"
+  }
+ },
+ {
+  "id": "claude-sonnet-5.6",
+  "name": "Claude Sonnet 5.6",
+  "vendor": "Anthropic",
+  "effort": "xhigh",
+  "color": "#e76624",
+  "v1": {
+   "time": "47m",
+   "kb": "771.3"
+  },
+  "v2": {
+   "time": "9m 48s",
+   "kb": "778.6"
+  }
+ },
+ {
+  "id": "gpt-6.3-astra",
+  "name": "GPT 6.3 Astra",
+  "vendor": "OpenAI",
+  "effort": "xhigh",
+  "color": "#00a888",
+  "v1": {
+   "time": "27m 53s",
+   "kb": "606.5"
+  },
+  "v2": {
+   "time": "23m 25s",
+   "kb": "671.1"
+  }
+ },
+ {
+  "id": "gpt-6.2-sol",
+  "name": "GPT 6.2 Sol",
+  "vendor": "OpenAI",
+  "effort": "xhigh",
+  "color": "#d28e05",
+  "v1": {
+   "time": "38m",
+   "kb": "603.1"
+  },
+  "v2": {
+   "time": "43m 59s",
+   "kb": "667.3"
+  }
+ },
+ {
+  "id": "gemini-helium",
+  "name": "Gemini Helium",
+  "vendor": "Google",
+  "effort": "xhigh",
+  "color": "#e24d8b",
+  "v1": {
+   "time": "40m 21s",
+   "kb": "856.1"
+  },
+  "v2": {
+   "time": "45m 41s",
+   "kb": "903.6"
+  }
+ },
+ {
+  "id": "gemini-4-neon",
+  "name": "Gemini 4 Neon",
+  "vendor": "Google",
+  "effort": "high",
+  "color": "#0aac23",
+  "v1": {
+   "time": "35m 2s",
+   "kb": "816.3"
+  },
+  "v2": {
+   "time": "25m 14s",
+   "kb": "851.4"
+  }
+ },
+ {
+  "id": "muse-spark-1.3",
+  "name": "Muse Spark 1.3",
+  "vendor": "Meta",
+  "effort": "default",
+  "color": "#9887ef",
+  "v1": {
+   "time": "54m",
+   "kb": "724.2"
+  },
+  "v2": {
+   "time": "40m",
+   "kb": "735.8"
+  }
+ },
+ {
+  "id": "grok-bot",
+  "name": "Grok Bot",
+  "vendor": "xAI",
+  "effort": "default",
+  "color": "#eb6263",
+  "v1": {
+   "time": "30m",
+   "kb": "688.0"
+  },
+  "v2": {
+   "time": "35m",
+   "kb": "707.9"
+  }
+ }
+];
+const CHART_ZH = {"title":"耗时与 HTML 大小","x":"耗时（分钟）","y":"HTML 大小（KB），纵轴从 550 开始","v1":"v1：从零生成","v2":"v2：在 v1 上修改的耗时","desc":"八个模型的散点图。空心挂球是从零生成的 v1，实心挂球是在同一份代码上修改的 v2，箭头连接两者。准确数值见结果表。"};
+/* models:end */
+
+const ZH = {
+  brand:'圣诞雪球', navGallery:'画廊', navCompare:'对比', navResults:'结果',
+  h1:'来，摇一摇。', lede:'八个 AI 模型用同一份提示词各做了一颗活的雪球，再回头把它改得更好。十六个小小的圣诞节，都在你的浏览器里。',
+  ctaGallery:'看全部雪球', ctaCompare:'对比 v1 和 v2',
+  morning:'清晨', noon:'正午', night:'夜晚', blizzard:'暴风雪',
+  openLive:'在线打开这颗雪球', hint:'点击或拖动玻璃球，每摇一次换一个模型。',
+  gTitle:'十六颗雪球', gSub:'点击图片在线打开。进去后按 1 到 4 换氛围，按 G 召唤圣诞老人，按 S 摇晃。',
+  open:'打开', build:'从零生成', revise:'修改耗时',
+  cTitle:'改前改后', cSub:'拖动分隔线，看第二轮改了什么，也可以任选两颗雪球。实时运行后，两边都能旋转，还能同时召唤圣诞老人。',
+  santa:'同时召唤圣诞老人', shakeBoth:'一起摇', run:'同时实时运行', stop:'回到截图',
+  pTitle:'第二版提示词多要了什么', pSub:'两个版本共用一份很长的需求：同样的小屋、圣诞树、动物、氛围和规则。做 v2 时，每个模型从自己的 v1 代码出发，并收到这些新要求。',
+  p1:'阅读 v1 提示词', p2:'阅读 v2 提示词',
+  c1t:'转到哪都在的月亮', c1p:'玻璃球里一颗有环形山的实心球体。v1 的月亮属于天空的一部分，镜头一转就可能消失。',
+  c2t:'六朵立体的云', c2p:'蓬松的云朵会飘动、受光，在暴风雪里变暗，并且挂得够高，不会挡住小屋。',
+  c3t:'跟着圣诞老人的镜头', c3p:'从点击开始，到他送完礼物再次起飞，始终留在画面里。',
+  c4t:'更严格的检查', c4p:'雪橇必须避开月亮和云，惊喜流程要从十个以上的不同时刻开始都能正常工作。',
+  rTitle:'耗时与大小', rSub:'每支箭头从模型的第一次生成指向它的修改版。v2 耗时只包含修改部分，所以更短不代表模型变快了。',
+  tModel:'模型', tEffort:'思考强度', tV1:'v1 生成耗时', tV2:'v2 修改耗时',
+  rNote:'大小包含内嵌的 Three.js 库。1 KB = 1,000 字节。',
+  foot:'模型输出未经修改，只重命名了文件。本项目是独立对比，与任何模型厂商无关。',
+  ...Object.fromEntries(Object.entries(CHART_ZH).map(([k, v]) => ['ch_' + k, v])),
+};
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const EN = { open:'Open', build:'built in', revise:'revised in', run:'Run both live', stop:'Back to pictures' };
+$$('[data-i]').forEach(el => EN[el.dataset.i] = el.textContent);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+const store = { get:k => { try { return localStorage.getItem(k); } catch {} }, set:(k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const MOODS = ['morning', 'noon', 'night', 'blizzard'];
+const byId = Object.fromEntries(MODELS.map(m => [m.id, m]));
+let mood = 'night', lang = 'en', current = 0;
+const t = k => (lang === 'zh' ? ZH : EN)[k];
+const shot = (v, id) => `screenshots/${v}/${id}-${mood}.webp`;
+
+/* ---------- gallery ---------- */
+$('#grid').innerHTML = MODELS.map(m => `
+  <article class="card" data-id="${m.id}" data-v="v2">
+    <a class="shot"><img loading="lazy" width="1600" height="1000" alt=""></a>
+    <div class="info">
+      <div><h3>${m.name}</h3><small></small></div>
+      <div class="seg" role="group" aria-label="${m.name}"><button type="button" data-v="v1">v1</button><button type="button" data-v="v2">v2</button></div>
+      <a class="btn open"></a>
+    </div>
+  </article>`).join('');
+function drawCard(card) {
+  const { id, v } = card.dataset, m = byId[id];
+  const img = $('img', card), src = shot(v, id);
+  if (img.getAttribute('src') !== src) img.src = src;
+  img.alt = `${m.name} ${v}, ${t(mood)}`;
+  $('.shot', card).href = $('.open', card).href = `${v}/${id}.html`;
+  $('.open', card).textContent = `${t('open')} ${v}`;
+  $('small', card).textContent = `${m.vendor}, ${t(v === 'v1' ? 'build' : 'revise')} ${m[v].time}`;
+  $$('.seg button', card).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+}
+const cards = $$('.card');
+cards.forEach(card => $('.seg', card).onclick = e => {
+  const v = e.target.dataset.v; if (!v) return;
+  card.dataset.v = v; drawCard(card);
+  const all = cards.every(c => c.dataset.v === v);
+  $$('#allV button').forEach(b => b.setAttribute('aria-pressed', all && b.dataset.v === v));
+});
+$('#allV').onclick = e => {
+  const v = e.target.dataset.v; if (!v) return;
+  $$('#allV button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  cards.forEach(c => { c.dataset.v = v; drawCard(c); });
+};
+
+/* ---------- hero globe ---------- */
+// Height of the glass sphere's center in each v2 screenshot, as a share of the picture.
+const CENTER = { 'claude-opus-5.6':.466, 'claude-sonnet-5.6':.46, 'gpt-6.3-astra':.46, 'gpt-6.2-sol':.49, 'gemini-helium':.486, 'gemini-4-neon':.44, 'muse-spark-1.3':.463, 'grok-bot':.482 };
+const globe = $('#globe'), rock = $('#rock');
+globe.innerHTML = MODELS.map(m => `<img alt="" style="--cy:${CENTER[m.id] ?? .47}">`).join('');
+const pics = $$('img', globe);
+const sag = x => { const s = x * 2 % 1; return 12 + 116 * s * (1 - s); };
+$('#lights').innerHTML = `<svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M${Array.from({ length:81 }, (_, i) => `${i * 12.5} ${sag(i / 80).toFixed(1)}`).join('L')}" fill="none" stroke="#2c5a41" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`
+  + MODELS.map((m, i) => { const x = (i + .5) / MODELS.length; return `<button type="button" aria-label="${m.name}" title="${m.name}" style="--c:${m.color};left:${x * 100}%;top:${sag(x)}px"><i></i><b></b></button>`; }).join('');
+const bulbs = $$('#lights button');
+function show(i) {
+  current = (i + MODELS.length) % MODELS.length;
+  const m = MODELS[current], next = (current + 1) % MODELS.length;
+  [current, next].forEach(k => { const src = shot('v2', MODELS[k].id); if (pics[k].getAttribute('src') !== src) pics[k].src = src; });
+  pics.forEach((p, k) => p.classList.toggle('on', k === current));
+  bulbs.forEach((b, k) => b.setAttribute('aria-pressed', k === current));
+  $('#plaque strong').textContent = m.name;
+  $('#plaque').href = `v2/${m.id}.html`;
+}
+let timer;
+const autoplay = () => { clearInterval(timer); if (!calm && !params.has('card')) timer = setInterval(() => document.hidden || scrollY > innerHeight || show(current + 1), 6000); };
+bulbs.forEach((b, i) => b.onclick = () => { show(i); autoplay(); });
+
+let melt;
+function shake() {
+  rock.classList.remove('shake'); void rock.offsetWidth; rock.classList.add('shake');
+  setTimeout(() => show(current + 1), calm ? 0 : 420);
+  autoplay();
+  if (calm) return;
+  burst();
+  document.body.classList.add('snowed');
+  clearTimeout(melt); melt = setTimeout(() => document.body.classList.remove('snowed'), 14000);
+}
+let grab = null;
+globe.onpointerdown = e => { if (e.button) return; grab = { x:e.clientX, last:e.clientX, travel:0 }; globe.setPointerCapture(e.pointerId); };
+globe.onpointermove = e => {
+  if (!grab) return;
+  grab.travel += Math.abs(e.clientX - grab.last); grab.last = e.clientX;
+  const dx = Math.max(-90, Math.min(90, e.clientX - grab.x));
+  if (grab.travel > 6 && !calm) { rock.classList.add('drag'); rock.style.transform = `translateX(${dx * .5}px) rotate(${dx * .14}deg)`; }
+};
+globe.onpointerup = globe.onpointercancel = () => { rock.classList.remove('drag'); rock.style.transform = ''; grab = null; };
+globe.onclick = shake; // also fires after a drag, and for Enter and Space
+
+/* ---------- snow over the whole page ---------- */
+let burst = () => {};
+if (!calm) {
+  const layers = [$('#snow'), $('#burst')], [back, front] = layers.map(c => c.getContext('2d'));
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const AMOUNT = { morning:.35, noon:.2, night:.75, blizzard:2.4 }, WIND = { morning:8, noon:5, night:12, blizzard:260 };
+  let w, h, wind = 12, amount = .75, swirl = 0, clean = true, flakes = [], loose = [];
+  const inside = Array.from({ length:150 }, () => ({ a:rnd(0, 6.3), r:Math.sqrt(Math.random()), s:rnd(1, 2.8), v:rnd(.6, 2.2) }));
+  const flake = () => ({ x:Math.random(), y:Math.random(), r:rnd(.8, 3), p:rnd(0, 6.3) });
+  const fit = () => {
+    const d = Math.min(devicePixelRatio, 2); w = innerWidth; h = innerHeight;
+    layers.forEach(c => { c.width = w * d; c.height = h * d; c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); });
+    const n = Math.round(Math.min(w * h / 13000, 130) * 2.4);
+    flakes = Array.from({ length:n }, flake);
+  };
+  addEventListener('resize', fit); fit();
+  burst = () => {
+    const b = globe.getBoundingClientRect(), R = b.width / 2, cx = b.left + R, cy = b.top + R;
+    swirl = 1;
+    for (let i = 0; i < 340; i++) {
+      const a = rnd(0, 6.3), v = rnd(200, 1150);
+      loose.push({ x:cx + Math.cos(a) * R * .9, y:cy + Math.sin(a) * R * .9, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 220, r:rnd(1.4, 5), p:rnd(0, 6.3), wait:rnd(.1, .55) });
+    }
+    if (loose.length > 1100) loose.splice(0, loose.length - 1100);
+  };
+  const dot = (g, x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.284); };
+  let last = performance.now();
+  requestAnimationFrame(function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    wind += (WIND[mood] - wind) * dt; amount += (AMOUNT[mood] - amount) * dt;
+    back.clearRect(0, 0, w, h);
+    back.fillStyle = 'rgba(255,255,255,.8)'; back.beginPath();
+    const n = Math.round(flakes.length * amount / 2.4);
+    for (let i = 0; i < n; i++) {
+      const f = flakes[i];
+      f.y += (18 + f.r * 16 + Math.abs(wind) * .35) * dt / h; f.x += (wind * (.4 + f.r * .3) + Math.sin(now / 1300 + f.p) * 12) * dt / w;
+      if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } if (f.x > 1.02) f.x -= 1.04;
+      dot(back, f.x * w, f.y * h, f.r);
+    }
+    back.fill();
+    if (!loose.length && swirl <= .01 && clean) return;
+    const g = front; g.clearRect(0, 0, w, h); clean = !loose.length && swirl <= .01;
+    g.fillStyle = '#fff'; g.beginPath();
+    loose = loose.filter(f => f.y < h + 12);
+    for (const f of loose) {
+      if ((f.wait -= dt) > 0) continue;
+      const k = Math.exp(-1.9 * dt);
+      f.vx = f.vx * k + wind * .6 * dt; f.vy = f.vy * k + (55 + f.r * 26) * 1.9 * dt;
+      f.x += (f.vx + Math.sin(now / 900 + f.p) * 16) * dt; f.y += f.vy * dt;
+      dot(g, f.x, f.y, f.r);
+    }
+    g.fill();
+    if (swirl > .01) {
+      swirl *= Math.exp(-.42 * dt);
+      const b = globe.getBoundingClientRect(), R = b.width / 2;
+      g.save(); g.beginPath(); g.arc(b.left + R, b.top + R, R - 3, 0, 6.284); g.clip();
+      g.globalAlpha = Math.min(1, swirl * 1.6); g.beginPath();
+      for (const p of inside) {
+        p.a += p.v * dt * (1 + swirl * 5);
+        const x = b.left + R + Math.cos(p.a) * p.r * R * .95, y = b.top + R * .82 + Math.sin(p.a * 1.13) * p.r * R * .62;
+        dot(g, x, y, p.s);
+      }
+      g.fill(); g.restore();
+    }
+  });
+}
+
+/* ---------- compare ---------- */
+const selA = $('#selA'), selB = $('#selB'), cmp = $('#cmp'), live = $('#live');
+selA.innerHTML = selB.innerHTML = MODELS.map(m => `<optgroup label="${m.name}"><option value="v1/${m.id}">${m.name} v1</option><option value="v2/${m.id}">${m.name} v2</option></optgroup>`).join('');
+selA.value = 'v1/' + MODELS[0].id; selB.value = 'v2/' + MODELS[0].id;
+const nameOf = sel => sel.selectedOptions[0].text;
+function drawCompare() {
+  [[selA, '.l', '.a'], [selB, '.r', '.b']].forEach(([sel, img, tag]) => {
+    const [v, id] = sel.value.split('/'), src = shot(v, id), el = $(img, cmp);
+    if (el.getAttribute('src') !== src) el.src = src;
+    el.alt = `${nameOf(sel)}, ${t(mood)}`; $(tag, cmp).textContent = nameOf(sel);
+  });
+}
+$('input', cmp).oninput = e => cmp.style.setProperty('--p', e.target.value + '%');
+// The globes answer to the same keys, so one key press can drive both frames.
+function press(key, frames = $$('iframe', live)) {
+  const code = key >= '0' && key <= '9' ? 'Digit' + key : 'Key' + key.toUpperCase();
+  frames.forEach(f => { try { const d = f.contentDocument; d.body.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown', { key, code, keyCode:key.toUpperCase().charCodeAt(0), bubbles:true })); } catch {} });
+}
+let running = false;
+function drawLive() {
+  live.innerHTML = running ? [selA, selB].map(s => `<div><iframe src="${s.value}.html" title="${nameOf(s)}" allow="fullscreen"></iframe><span class="tag">${nameOf(s)}</span></div>`).join('') : '';
+  $$('iframe', live).forEach(f => {
+    const wait = setInterval(() => {
+      if (!f.isConnected) return clearInterval(wait);
+      let ready; try { ready = f.contentWindow.__globe; } catch { ready = true; }
+      if (ready) { clearInterval(wait); setTimeout(() => press(String(MOODS.indexOf(mood) + 1), [f]), 800); }
+    }, 300);
+  });
+  live.hidden = $('#santa').hidden = $('#shakeBoth').hidden = !running; cmp.hidden = running;
+  $('#run').textContent = t(running ? 'stop' : 'run');
+}
+$('#run').onclick = () => { running = !running; drawLive(); };
+$('#santa').onclick = () => press('g'); $('#shakeBoth').onclick = () => press('s');
+selA.onchange = selB.onchange = () => { drawCompare(); if (running) drawLive(); };
+
+/* ---------- results ---------- */
+$('#rows').innerHTML = MODELS.map(m => `<tr><td>${m.name}</td><td>${m.effort}</td><td class="n">${m.v1.time}</td><td class="n">${m.v2.time}</td><td class="n"><a href="v1/${m.id}.html">${m.v1.kb}</a></td><td class="n"><a href="v2/${m.id}.html">${m.v2.kb}</a></td></tr>`).join('');
+const svg = $('#chartSvg'), tip = $('#tip');
+const hideTip = () => { tip.hidden = true; svg.classList.remove('dim'); $$('.m', svg).forEach(x => x.classList.remove('on')); };
+$$('a', svg).forEach(a => {
+  const { m:id, v } = a.dataset, m = byId[id];
+  const on = () => {
+    hideTip(); a.closest('.m').classList.add('on'); svg.classList.add('dim');
+    const p = $('circle', a).getBoundingClientRect(), box = $('#chart').getBoundingClientRect();
+    tip.innerHTML = `<b>${m.name} ${v}</b>${t(v === 'v1' ? 'build' : 'revise')} ${m[v].time}, ${m[v].kb} KB`;
+    tip.hidden = false;
+    const half = tip.offsetWidth / 2, x = p.left + p.width / 2 - box.left;
+    tip.style.left = Math.max(half + 4, Math.min(box.width - half - 4, x)) + 'px'; tip.style.top = p.top + p.height / 2 - box.top + 'px';
+  };
+  a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
+  a.addEventListener('pointerleave', hideTip); a.addEventListener('blur', hideTip);
+});
+
+/* ---------- mood and language ---------- */
+function redraw() { cards.forEach(drawCard); show(current); drawCompare(); $('#run').textContent = t(running ? 'stop' : 'run'); }
+function setMood(k) {
+  mood = k; document.documentElement.dataset.mood = k;
+  $$('.moods button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  redraw(); press(String(MOODS.indexOf(k) + 1));
+}
+$$('.moods').forEach(el => el.onclick = e => e.target.dataset.k && setMood(e.target.dataset.k));
+function setLang(l) {
+  lang = l;
+  $$('[data-i]').forEach(el => el.textContent = t(el.dataset.i));
+  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  $('#lang').textContent = l === 'zh' ? 'English' : '中文';
+  redraw();
+}
+$('#lang').onclick = () => { setLang(lang === 'zh' ? 'en' : 'zh'); store.set('csg-lang', lang); };
+const onScroll = () => $('#nav').classList.toggle('solid', scrollY > 30);
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+if (params.has('card')) document.documentElement.classList.add('card-mode');
+setMood(MOODS.includes(params.get('mood')) ? params.get('mood') : 'night');
+setLang(params.get('lang') || store.get('csg-lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'));
+autoplay();
+</script>
+</body>
+</html>
