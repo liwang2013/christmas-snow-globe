@@ -165,9 +165,11 @@ footer{margin-top:120px;padding:36px 0 54px;border-top:1px solid var(--line);col
   #copy{order:2}
   #stand{--d:min(80vw,46svh)}
   .grid,.changes{grid-template-columns:minmax(0,1fr)}
+  .seg{max-width:100%}
   #pair[data-w=live]{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:480px){.seg button{padding:7px 11px}.side{flex-direction:column;align-items:stretch}.side .seg button{flex:1}.sides,#pair{gap:8px}.side select{flex:none;padding:10px 8px;font-size:15px}.pane .tag{left:6px;bottom:6px;padding:2px 8px;font-size:12px}}
+@media (max-width:480px){.seg button{padding:7px 11px}.side{flex-flow:column nowrap;align-items:stretch}.side .seg button{flex:1}.sides,#pair{gap:8px}.side select{flex:none;padding:10px 8px;font-size:15px}.pane .tag{left:6px;bottom:6px;padding:2px 8px;font-size:12px}}
+@media (max-width:350px){.seg button{padding:7px 8px;font-size:13.5px}#lights button{width:38px;margin-left:-19px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#snow,#burst{display:none}}
 
 /* 1280 x 640 social card, taken by scripts/screenshot.mjs */
