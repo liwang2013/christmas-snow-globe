@@ -104,16 +104,16 @@ File names are the same in both folders, so swapping `/v2/` for `/v1/` in an add
 <img src="charts/time-vs-size.svg" width="100%" alt="Scatter plot of time against HTML size for eight models, with an arrow from each v1 build to its v2 revision">
 
 <!-- results:start -->
-| Model | Made by | Effort | v1 build | v2 revision | v1 (KB) | v2 (KB) | Change | Plan | v1 quota | v2 quota |
-| :-- | :-- | :-- | --: | --: | --: | --: | --: | :-- | --: | --: |
-| Claude Opus 5.6 | Anthropic | xhigh | 67m | 9m 52s | 955.1 | 965.0 | +1.0% | Pro | 6% | 4% |
-| Claude Sonnet 5.6 | Anthropic | xhigh | 47m | 9m 48s | 771.3 | 778.6 | +0.9% | Pro | 6% | 4% |
-| GPT 6.3 Astra | OpenAI | xhigh | 27m 53s | 23m 25s | 606.5 | 671.1 | +10.6% | Plus | 6% | 8% |
-| GPT 6.2 Sol | OpenAI | xhigh | 38m | 43m 59s | 603.1 | 667.3 | +10.7% | Plus | 9% | 13% |
-| Gemini Helium | Google | xhigh | 40m 21s | 45m 41s | 856.1 | 903.6 | +5.6% | Pro | 8% | 8% |
-| Gemini 4 Neon | Google | high | 35m 2s | 25m 14s | 816.3 | 851.4 | +4.3% | Pro | 6% | 4% |
-| Muse Spark 1.3 | Meta | default | 54m | 40m | 724.2 | 735.8 | +1.6% | Free | N/A | N/A |
-| Grok Bot | xAI | default | 30m | 35m | 688.0 | 707.9 | +2.9% | Premium | 6% | 13% |
+| Model | Made by | Effort | v1 build | v2 revision | v1 (KB) | v2 (KB) | Plan | v1 quota | v2 quota |
+| :-- | :-- | :-- | --: | --: | --: | --: | :-- | --: | --: |
+| Claude Opus 5.6 | Anthropic | xhigh | 67m | 9m 52s | 955.1 | 965.0 | Pro | 6% | 4% |
+| Claude Sonnet 5.6 | Anthropic | xhigh | 47m | 9m 48s | 771.3 | 778.6 | Pro | 6% | 4% |
+| GPT 6.3 Astra | OpenAI | xhigh | 27m 53s | 23m 25s | 606.5 | 671.1 | Plus | 6% | 8% |
+| GPT 6.2 Sol | OpenAI | xhigh | 38m | 43m 59s | 603.1 | 667.3 | Plus | 9% | 13% |
+| Gemini Helium | Google | xhigh | 40m 21s | 45m 41s | 856.1 | 903.6 | Pro | 8% | 8% |
+| Gemini 4 Neon | Google | high | 35m 2s | 25m 14s | 816.3 | 851.4 | Pro | 6% | 4% |
+| Muse Spark 1.3 | Meta | default | 54m | 40m | 724.2 | 735.8 | Free | N/A | N/A |
+| Grok Bot | xAI | default | 30m | 35m | 688.0 | 707.9 | Premium | 6% | 13% |
 <!-- results:end -->
 
 The v1 time is a build from scratch. The v2 time covers only the revision, so a shorter v2 does not mean the model got faster. Sizes include the bundled Three.js library. 1 KB = 1,000 bytes.

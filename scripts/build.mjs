@@ -114,10 +114,10 @@ function gallery(lang) {
 const pct = q => (q === null ? 'N/A' : `${q}%`);
 function table(lang) {
   const head = lang === 'zh'
-    ? '| 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 变化 | 订阅档位 | v1 周额度 | v2 周额度 |'
-    : '| Model | Made by | Effort | v1 build | v2 revision | v1 (KB) | v2 (KB) | Change | Plan | v1 quota | v2 quota |';
-  return [head, '| :-- | :-- | :-- | --: | --: | --: | --: | --: | :-- | --: | --: |', ...models.map(m =>
-    `| ${m.name} | ${m.vendor} | ${m.effort} | ${m.v1.time} | ${m.v2.time} | ${m.v1.kb} | ${m.v2.kb} | +${((m.v2.bytes / m.v1.bytes - 1) * 100).toFixed(1)}% | ${m.plan} | ${pct(m.quota.v1)} | ${pct(m.quota.v2)} |`)].join('\n');
+    ? '| 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 订阅档位 | v1 周额度 | v2 周额度 |'
+    : '| Model | Made by | Effort | v1 build | v2 revision | v1 (KB) | v2 (KB) | Plan | v1 quota | v2 quota |';
+  return [head, '| :-- | :-- | :-- | --: | --: | --: | --: | :-- | --: | --: |', ...models.map(m =>
+    `| ${m.name} | ${m.vendor} | ${m.effort} | ${m.v1.time} | ${m.v2.time} | ${m.v1.kb} | ${m.v2.kb} | ${m.plan} | ${pct(m.quota.v1)} | ${pct(m.quota.v2)} |`)].join('\n');
 }
 
 const fill = (text, name, body, open = '<!--', close = '-->') => {
