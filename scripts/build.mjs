@@ -5,7 +5,7 @@
 //
 //   node scripts/build.mjs
 //
-// Durations and bauble colors live in results.json. File sizes are read from the HTML files themselves.
+// Durations, plans, quota and bauble colors live in results.json. File sizes are read from the HTML files themselves.
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -111,12 +111,13 @@ function gallery(lang) {
   for (let r = 0; r < models.length; r += 2) rows.push(`  <tr>\n${models.slice(r, r + 2).map(cell).join('\n')}\n  </tr>`);
   return `<table>\n${rows.join('\n')}\n</table>`;
 }
+const pct = q => (q === null ? 'N/A' : `${q}%`);
 function table(lang) {
   const head = lang === 'zh'
-    ? '| 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 变化 |'
-    : '| Model | Made by | Effort | v1 build time | v2 revision time | v1 (KB) | v2 (KB) | Change |';
-  return [head, '| :-- | :-- | :-- | --: | --: | --: | --: | --: |', ...models.map(m =>
-    `| ${m.name} | ${m.vendor} | ${m.effort} | ${m.v1.time} | ${m.v2.time} | ${m.v1.kb} | ${m.v2.kb} | +${((m.v2.bytes / m.v1.bytes - 1) * 100).toFixed(1)}% |`)].join('\n');
+    ? '| 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 变化 | 订阅档位 | v1 周额度 | v2 周额度 |'
+    : '| Model | Made by | Effort | v1 build time | v2 revision time | v1 (KB) | v2 (KB) | Change | Plan | v1 weekly quota | v2 weekly quota |';
+  return [head, '| :-- | :-- | :-- | --: | --: | --: | --: | --: | :-- | --: | --: |', ...models.map(m =>
+    `| ${m.name} | ${m.vendor} | ${m.effort} | ${m.v1.time} | ${m.v2.time} | ${m.v1.kb} | ${m.v2.kb} | +${((m.v2.bytes / m.v1.bytes - 1) * 100).toFixed(1)}% | ${m.plan} | ${pct(m.quota.v1)} | ${pct(m.quota.v2)} |`)].join('\n');
 }
 
 const fill = (text, name, body, open = '<!--', close = '-->') => {
@@ -134,7 +135,7 @@ await edit('README.zh-CN.md', s => fill(fill(s, 'gallery', gallery('zh')), 'resu
 await edit('index.html', s => fill(
   fill(s, 'chart', chart(TEXT.en, { interactive: true })),
   'models',
-  `const MODELS = ${JSON.stringify(models.map(({ id, name, vendor, effort, color, v1, v2 }) => ({ id, name, vendor, effort, color, v1: { time: v1.time, kb: v1.kb }, v2: { time: v2.time, kb: v2.kb } })), null, 1)};
+  `const MODELS = ${JSON.stringify(models.map(({ id, name, vendor, effort, color, plan, quota, v1, v2 }) => ({ id, name, vendor, effort, color, plan, quota, v1: { time: v1.time, kb: v1.kb }, v2: { time: v2.time, kb: v2.kb } })), null, 1)};
 const CHART_ZH = ${JSON.stringify(TEXT.zh)};`,
   '/*', '*/'));
 console.log(models.map(m => `${m.id}: ${m.v1.min.toFixed(1)} min ${m.v1.kb} KB -> ${m.v2.min.toFixed(1)} min ${m.v2.kb} KB`).join('\n'));

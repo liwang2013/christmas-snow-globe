@@ -151,7 +151,7 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .changes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;list-style:none}
 .changes h3{font-size:24px;margin-bottom:8px}
 .changes p{color:var(--mute)}
-table{width:100%;min-width:760px;border-collapse:collapse;font-size:15px;background:var(--panel)}
+table{width:100%;min-width:1060px;border-collapse:collapse;font-size:15px;background:var(--panel)}
 th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:600;font-size:14px}
 tr:last-child td{border-bottom:0}
@@ -335,9 +335,9 @@ footer{margin-top:120px;padding:36px 0 54px;border-top:1px solid var(--line);col
 <!-- chart:end -->
     </div><div id="tip" hidden></div></div>
     <div class="scroll" style="margin-top:34px"><table>
-      <thead><tr><th data-i="tModel">Model</th><th data-i="tEffort">Effort</th><th class="n" data-i="tV1">v1 build time</th><th class="n" data-i="tV2">v2 revision time</th><th class="n">v1 (KB)</th><th class="n">v2 (KB)</th></tr></thead>
+      <thead><tr><th data-i="tModel">Model</th><th data-i="tEffort">Effort</th><th class="n" data-i="tV1">v1 build time</th><th class="n" data-i="tV2">v2 revision time</th><th class="n">v1 (KB)</th><th class="n">v2 (KB)</th><th data-i="tPlan">Plan</th><th class="n" data-i="tQ1">v1 weekly quota</th><th class="n" data-i="tQ2">v2 weekly quota</th></tr></thead>
       <tbody id="rows"></tbody></table></div>
-    <p class="note" data-i="rNote">Sizes include the bundled Three.js library. 1 KB = 1,000 bytes.</p>
+    <p class="note" data-i="rNote">Sizes include the bundled Three.js library. 1 KB = 1,000 bytes. Weekly quota is the share of each plan's standard weekly limit. Limits differ between providers and plans, so do not compare the percentages directly.</p>
   </section>
 </main>
 
@@ -352,6 +352,11 @@ const MODELS = [
   "vendor": "Anthropic",
   "effort": "xhigh",
   "color": "#338ced",
+  "plan": "Pro",
+  "quota": {
+   "v1": 6,
+   "v2": 4
+  },
   "v1": {
    "time": "67m",
    "kb": "955.1"
@@ -367,6 +372,11 @@ const MODELS = [
   "vendor": "Anthropic",
   "effort": "xhigh",
   "color": "#e76624",
+  "plan": "Pro",
+  "quota": {
+   "v1": 6,
+   "v2": 4
+  },
   "v1": {
    "time": "47m",
    "kb": "771.3"
@@ -382,6 +392,11 @@ const MODELS = [
   "vendor": "OpenAI",
   "effort": "xhigh",
   "color": "#00a888",
+  "plan": "Plus",
+  "quota": {
+   "v1": 6,
+   "v2": 8
+  },
   "v1": {
    "time": "27m 53s",
    "kb": "606.5"
@@ -397,6 +412,11 @@ const MODELS = [
   "vendor": "OpenAI",
   "effort": "xhigh",
   "color": "#d28e05",
+  "plan": "Plus",
+  "quota": {
+   "v1": 9,
+   "v2": 13
+  },
   "v1": {
    "time": "38m",
    "kb": "603.1"
@@ -412,6 +432,11 @@ const MODELS = [
   "vendor": "Google",
   "effort": "xhigh",
   "color": "#e24d8b",
+  "plan": "Pro",
+  "quota": {
+   "v1": 8,
+   "v2": 8
+  },
   "v1": {
    "time": "40m 21s",
    "kb": "856.1"
@@ -427,6 +452,11 @@ const MODELS = [
   "vendor": "Google",
   "effort": "high",
   "color": "#0aac23",
+  "plan": "Pro",
+  "quota": {
+   "v1": 6,
+   "v2": 4
+  },
   "v1": {
    "time": "35m 2s",
    "kb": "816.3"
@@ -442,6 +472,11 @@ const MODELS = [
   "vendor": "Meta",
   "effort": "default",
   "color": "#9887ef",
+  "plan": "Free",
+  "quota": {
+   "v1": null,
+   "v2": null
+  },
   "v1": {
    "time": "54m",
    "kb": "724.2"
@@ -457,6 +492,11 @@ const MODELS = [
   "vendor": "xAI",
   "effort": "default",
   "color": "#eb6263",
+  "plan": "Premium",
+  "quota": {
+   "v1": 6,
+   "v2": 13
+  },
   "v1": {
    "time": "30m",
    "kb": "688.0"
@@ -487,8 +527,8 @@ const ZH = {
   c3t:'跟着圣诞老人的镜头', c3p:'从点击开始，到他送完礼物再次起飞，始终留在画面里。',
   c4t:'更严格的检查', c4p:'雪橇必须避开月亮和云，惊喜流程要从十个以上的不同时刻开始都能正常工作。',
   rTitle:'耗时与大小', rSub:'每支箭头从模型的第一次生成指向它的修改版。v2 耗时只包含修改部分，所以更短不代表模型变快了。',
-  tModel:'模型', tEffort:'思考强度', tV1:'v1 生成耗时', tV2:'v2 修改耗时',
-  rNote:'大小包含内嵌的 Three.js 库。1 KB = 1,000 字节。',
+  tModel:'模型', tEffort:'思考强度', tV1:'v1 生成耗时', tV2:'v2 修改耗时', tPlan:'订阅档位', tQ1:'v1 周额度', tQ2:'v2 周额度',
+  rNote:'大小包含内嵌的 Three.js 库。1 KB = 1,000 字节。周额度是占各自订阅标准周额度的百分比。各家和各档位的额度不同，不能直接横向比较。',
   foot:'模型输出未经修改，只重命名了文件。本项目是独立对比，与任何模型厂商无关。',
   ...Object.fromEntries(Object.entries(CHART_ZH).map(([k, v]) => ['ch_' + k, v])),
 };
@@ -700,7 +740,8 @@ $('input', cmp).oninput = e => cmp.style.setProperty('--p', e.target.value + '%'
 $('#santa').onclick = () => press('g'); $('#shakeBoth').onclick = () => press('s');
 
 /* ---------- results ---------- */
-$('#rows').innerHTML = MODELS.map(m => `<tr><td>${m.name}</td><td>${m.effort}</td><td class="n">${m.v1.time}</td><td class="n">${m.v2.time}</td><td class="n"><a href="v1/${m.id}.html">${m.v1.kb}</a></td><td class="n"><a href="v2/${m.id}.html">${m.v2.kb}</a></td></tr>`).join('');
+const pct = q => q === null ? 'N/A' : q + '%';
+$('#rows').innerHTML = MODELS.map(m => `<tr><td>${m.name}</td><td>${m.effort}</td><td class="n">${m.v1.time}</td><td class="n">${m.v2.time}</td><td class="n"><a href="v1/${m.id}.html">${m.v1.kb}</a></td><td class="n"><a href="v2/${m.id}.html">${m.v2.kb}</a></td><td>${m.plan}</td><td class="n">${pct(m.quota.v1)}</td><td class="n">${pct(m.quota.v2)}</td></tr>`).join('');
 const svg = $('#chartSvg'), tip = $('#tip');
 const hideTip = () => { tip.hidden = true; svg.classList.remove('dim'); $$('.m', svg).forEach(x => x.classList.remove('on')); };
 $$('a', svg).forEach(a => {

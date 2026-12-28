@@ -104,19 +104,21 @@ v2 提示词保留了 v1 的全部要求，并新增：
 <img src="charts/time-vs-size.zh-CN.svg" width="100%" alt="八个模型的耗时与 HTML 大小散点图，箭头从 v1 指向 v2">
 
 <!-- results:start -->
-| 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 变化 |
-| :-- | :-- | :-- | --: | --: | --: | --: | --: |
-| Claude Opus 5.6 | Anthropic | xhigh | 67m | 9m 52s | 955.1 | 965.0 | +1.0% |
-| Claude Sonnet 5.6 | Anthropic | xhigh | 47m | 9m 48s | 771.3 | 778.6 | +0.9% |
-| GPT 6.3 Astra | OpenAI | xhigh | 27m 53s | 23m 25s | 606.5 | 671.1 | +10.6% |
-| GPT 6.2 Sol | OpenAI | xhigh | 38m | 43m 59s | 603.1 | 667.3 | +10.7% |
-| Gemini Helium | Google | xhigh | 40m 21s | 45m 41s | 856.1 | 903.6 | +5.6% |
-| Gemini 4 Neon | Google | high | 35m 2s | 25m 14s | 816.3 | 851.4 | +4.3% |
-| Muse Spark 1.3 | Meta | default | 54m | 40m | 724.2 | 735.8 | +1.6% |
-| Grok Bot | xAI | default | 30m | 35m | 688.0 | 707.9 | +2.9% |
+| 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 变化 | 订阅档位 | v1 周额度 | v2 周额度 |
+| :-- | :-- | :-- | --: | --: | --: | --: | --: | :-- | --: | --: |
+| Claude Opus 5.6 | Anthropic | xhigh | 67m | 9m 52s | 955.1 | 965.0 | +1.0% | Pro | 6% | 4% |
+| Claude Sonnet 5.6 | Anthropic | xhigh | 47m | 9m 48s | 771.3 | 778.6 | +0.9% | Pro | 6% | 4% |
+| GPT 6.3 Astra | OpenAI | xhigh | 27m 53s | 23m 25s | 606.5 | 671.1 | +10.6% | Plus | 6% | 8% |
+| GPT 6.2 Sol | OpenAI | xhigh | 38m | 43m 59s | 603.1 | 667.3 | +10.7% | Plus | 9% | 13% |
+| Gemini Helium | Google | xhigh | 40m 21s | 45m 41s | 856.1 | 903.6 | +5.6% | Pro | 8% | 8% |
+| Gemini 4 Neon | Google | high | 35m 2s | 25m 14s | 816.3 | 851.4 | +4.3% | Pro | 6% | 4% |
+| Muse Spark 1.3 | Meta | default | 54m | 40m | 724.2 | 735.8 | +1.6% | Free | N/A | N/A |
+| Grok Bot | xAI | default | 30m | 35m | 688.0 | 707.9 | +2.9% | Premium | 6% | 13% |
 <!-- results:end -->
 
 v1 耗时是从零生成的时间，v2 耗时只包含修改的部分，所以 v2 更短并不代表模型变快了。大小包含内嵌的 Three.js 库。1 KB = 1,000 字节。
+
+周额度是占各自订阅标准周额度的百分比。各家和各档位的额度不同，不能直接横向比较。
 
 ## 操作
 
@@ -156,7 +158,7 @@ cd christmas-snow-globe && python3 -m http.server 8000
 <details>
 <summary>重新生成图表、截图和 banner</summary>
 
-耗时记录在 [`results.json`](results.json)。修改它或任意雪球后运行：
+耗时、订阅档位和周额度记录在 [`results.json`](results.json)。修改它或任意雪球后运行：
 
 ```bash
 node scripts/build.mjs
