@@ -104,7 +104,7 @@ File names are the same in both folders, so swapping `/v2/` for `/v1/` in an add
 <img src="charts/time-vs-size.svg" width="100%" alt="Scatter plot of time against HTML size for eight models, with an arrow from each v1 build to its v2 revision">
 
 <!-- results:start -->
-| Model | Made by | Effort | v1 build time | v2 revision time | v1 (KB) | v2 (KB) | Change | Plan | v1 weekly quota | v2 weekly quota |
+| Model | Made by | Effort | v1 build | v2 revision | v1 (KB) | v2 (KB) | Change | Plan | v1 quota | v2 quota |
 | :-- | :-- | :-- | --: | --: | --: | --: | --: | :-- | --: | --: |
 | Claude Opus 5.6 | Anthropic | xhigh | 67m | 9m 52s | 955.1 | 965.0 | +1.0% | Pro | 6% | 4% |
 | Claude Sonnet 5.6 | Anthropic | xhigh | 47m | 9m 48s | 771.3 | 778.6 | +0.9% | Pro | 6% | 4% |
@@ -118,7 +118,7 @@ File names are the same in both folders, so swapping `/v2/` for `/v1/` in an add
 
 The v1 time is a build from scratch. The v2 time covers only the revision, so a shorter v2 does not mean the model got faster. Sizes include the bundled Three.js library. 1 KB = 1,000 bytes.
 
-Weekly quota is the share of each plan's standard weekly limit. Limits differ between providers and plans, so do not compare the percentages directly.
+Build and revision are durations. Quota is the share of each plan's standard weekly limit. Limits differ between providers and plans, so do not compare the percentages directly.
 
 ## Controls
 
