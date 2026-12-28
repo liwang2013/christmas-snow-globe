@@ -95,13 +95,14 @@ const MOOD = { en: { night: 'Night', morning: 'Morning', blizzard: 'Blizzard' },
 function gallery(lang) {
   const mood = MOOD[lang];
   const cell = m => {
-    const img = (v, k, attr = '') => `<a href="${site}/${v}/${m.id}.html"><img src="screenshots/${v}/${m.id}-${k}.webp"${attr} alt="${m.name} ${v}: ${mood[k]}"></a>`;
-    const small = ' width="32%"';
+    const img = (v, k, attr = '', after = '') => `<a href="${site}/${v}/${m.id}.html"><img src="screenshots/${v}/${m.id}-${k}.webp"${attr} alt="${m.name} ${v}: ${mood[k]}">${after}</a>`;
+    // 3 x 32% + 2 x 2% = 100%, so the row ends level with the large picture. The
+    // gaps are transparent images because spaces have no fixed width; no line
+    // breaks between the links for the same reason.
+    const small = ' width="32%"', gap = '<img src="screenshots/gap.png" width="2%" alt="">';
     return `    <td width="50%" valign="top">
       ${img('v2', 'night')}<br>
-      ${img('v2', 'morning', small)}
-      ${img('v2', 'blizzard', small)}
-      ${img('v1', 'night', small)}<br>
+      ${img('v2', 'morning', small, gap)}${img('v2', 'blizzard', small, gap)}${img('v1', 'night', small)}<br>
       <b>${m.name}</b> · ${m.vendor}<br>
       <a href="${site}/v2/${m.id}.html">▶ ${lang === 'zh' ? '打开 v2' : 'Open v2'}</a> · <a href="${site}/v1/${m.id}.html">▶ ${lang === 'zh' ? '打开 v1' : 'Open v1'}</a> · ${lang === 'zh' ? '源码' : 'Source'} <a href="v2/${m.id}.html">v2</a>, <a href="v1/${m.id}.html">v1</a>
     </td>`;

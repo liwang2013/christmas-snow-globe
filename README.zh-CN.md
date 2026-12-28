@@ -24,17 +24,13 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-opus-5.6.html"><img src="screenshots/v2/claude-opus-5.6-night.webp" alt="Claude Opus 5.6 v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-opus-5.6.html"><img src="screenshots/v2/claude-opus-5.6-morning.webp" width="32%" alt="Claude Opus 5.6 v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-opus-5.6.html"><img src="screenshots/v2/claude-opus-5.6-blizzard.webp" width="32%" alt="Claude Opus 5.6 v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/claude-opus-5.6.html"><img src="screenshots/v1/claude-opus-5.6-night.webp" width="32%" alt="Claude Opus 5.6 v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-opus-5.6.html"><img src="screenshots/v2/claude-opus-5.6-morning.webp" width="32%" alt="Claude Opus 5.6 v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-opus-5.6.html"><img src="screenshots/v2/claude-opus-5.6-blizzard.webp" width="32%" alt="Claude Opus 5.6 v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/claude-opus-5.6.html"><img src="screenshots/v1/claude-opus-5.6-night.webp" width="32%" alt="Claude Opus 5.6 v1: 夜晚"></a><br>
       <b>Claude Opus 5.6</b> · Anthropic<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-opus-5.6.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/claude-opus-5.6.html">▶ 打开 v1</a> · 源码 <a href="v2/claude-opus-5.6.html">v2</a>, <a href="v1/claude-opus-5.6.html">v1</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-sonnet-5.6.html"><img src="screenshots/v2/claude-sonnet-5.6-night.webp" alt="Claude Sonnet 5.6 v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-sonnet-5.6.html"><img src="screenshots/v2/claude-sonnet-5.6-morning.webp" width="32%" alt="Claude Sonnet 5.6 v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-sonnet-5.6.html"><img src="screenshots/v2/claude-sonnet-5.6-blizzard.webp" width="32%" alt="Claude Sonnet 5.6 v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/claude-sonnet-5.6.html"><img src="screenshots/v1/claude-sonnet-5.6-night.webp" width="32%" alt="Claude Sonnet 5.6 v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-sonnet-5.6.html"><img src="screenshots/v2/claude-sonnet-5.6-morning.webp" width="32%" alt="Claude Sonnet 5.6 v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-sonnet-5.6.html"><img src="screenshots/v2/claude-sonnet-5.6-blizzard.webp" width="32%" alt="Claude Sonnet 5.6 v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/claude-sonnet-5.6.html"><img src="screenshots/v1/claude-sonnet-5.6-night.webp" width="32%" alt="Claude Sonnet 5.6 v1: 夜晚"></a><br>
       <b>Claude Sonnet 5.6</b> · Anthropic<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/claude-sonnet-5.6.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/claude-sonnet-5.6.html">▶ 打开 v1</a> · 源码 <a href="v2/claude-sonnet-5.6.html">v2</a>, <a href="v1/claude-sonnet-5.6.html">v1</a>
     </td>
@@ -42,17 +38,13 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.3-astra.html"><img src="screenshots/v2/gpt-6.3-astra-night.webp" alt="GPT 6.3 Astra v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.3-astra.html"><img src="screenshots/v2/gpt-6.3-astra-morning.webp" width="32%" alt="GPT 6.3 Astra v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.3-astra.html"><img src="screenshots/v2/gpt-6.3-astra-blizzard.webp" width="32%" alt="GPT 6.3 Astra v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gpt-6.3-astra.html"><img src="screenshots/v1/gpt-6.3-astra-night.webp" width="32%" alt="GPT 6.3 Astra v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.3-astra.html"><img src="screenshots/v2/gpt-6.3-astra-morning.webp" width="32%" alt="GPT 6.3 Astra v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.3-astra.html"><img src="screenshots/v2/gpt-6.3-astra-blizzard.webp" width="32%" alt="GPT 6.3 Astra v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/gpt-6.3-astra.html"><img src="screenshots/v1/gpt-6.3-astra-night.webp" width="32%" alt="GPT 6.3 Astra v1: 夜晚"></a><br>
       <b>GPT 6.3 Astra</b> · OpenAI<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.3-astra.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gpt-6.3-astra.html">▶ 打开 v1</a> · 源码 <a href="v2/gpt-6.3-astra.html">v2</a>, <a href="v1/gpt-6.3-astra.html">v1</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.2-sol.html"><img src="screenshots/v2/gpt-6.2-sol-night.webp" alt="GPT 6.2 Sol v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.2-sol.html"><img src="screenshots/v2/gpt-6.2-sol-morning.webp" width="32%" alt="GPT 6.2 Sol v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.2-sol.html"><img src="screenshots/v2/gpt-6.2-sol-blizzard.webp" width="32%" alt="GPT 6.2 Sol v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gpt-6.2-sol.html"><img src="screenshots/v1/gpt-6.2-sol-night.webp" width="32%" alt="GPT 6.2 Sol v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.2-sol.html"><img src="screenshots/v2/gpt-6.2-sol-morning.webp" width="32%" alt="GPT 6.2 Sol v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.2-sol.html"><img src="screenshots/v2/gpt-6.2-sol-blizzard.webp" width="32%" alt="GPT 6.2 Sol v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/gpt-6.2-sol.html"><img src="screenshots/v1/gpt-6.2-sol-night.webp" width="32%" alt="GPT 6.2 Sol v1: 夜晚"></a><br>
       <b>GPT 6.2 Sol</b> · OpenAI<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gpt-6.2-sol.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gpt-6.2-sol.html">▶ 打开 v1</a> · 源码 <a href="v2/gpt-6.2-sol.html">v2</a>, <a href="v1/gpt-6.2-sol.html">v1</a>
     </td>
@@ -60,17 +52,13 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-helium.html"><img src="screenshots/v2/gemini-helium-night.webp" alt="Gemini Helium v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-helium.html"><img src="screenshots/v2/gemini-helium-morning.webp" width="32%" alt="Gemini Helium v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-helium.html"><img src="screenshots/v2/gemini-helium-blizzard.webp" width="32%" alt="Gemini Helium v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gemini-helium.html"><img src="screenshots/v1/gemini-helium-night.webp" width="32%" alt="Gemini Helium v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-helium.html"><img src="screenshots/v2/gemini-helium-morning.webp" width="32%" alt="Gemini Helium v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-helium.html"><img src="screenshots/v2/gemini-helium-blizzard.webp" width="32%" alt="Gemini Helium v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/gemini-helium.html"><img src="screenshots/v1/gemini-helium-night.webp" width="32%" alt="Gemini Helium v1: 夜晚"></a><br>
       <b>Gemini Helium</b> · Google<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-helium.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gemini-helium.html">▶ 打开 v1</a> · 源码 <a href="v2/gemini-helium.html">v2</a>, <a href="v1/gemini-helium.html">v1</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-4-neon.html"><img src="screenshots/v2/gemini-4-neon-night.webp" alt="Gemini 4 Neon v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-4-neon.html"><img src="screenshots/v2/gemini-4-neon-morning.webp" width="32%" alt="Gemini 4 Neon v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-4-neon.html"><img src="screenshots/v2/gemini-4-neon-blizzard.webp" width="32%" alt="Gemini 4 Neon v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gemini-4-neon.html"><img src="screenshots/v1/gemini-4-neon-night.webp" width="32%" alt="Gemini 4 Neon v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-4-neon.html"><img src="screenshots/v2/gemini-4-neon-morning.webp" width="32%" alt="Gemini 4 Neon v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-4-neon.html"><img src="screenshots/v2/gemini-4-neon-blizzard.webp" width="32%" alt="Gemini 4 Neon v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/gemini-4-neon.html"><img src="screenshots/v1/gemini-4-neon-night.webp" width="32%" alt="Gemini 4 Neon v1: 夜晚"></a><br>
       <b>Gemini 4 Neon</b> · Google<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/gemini-4-neon.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/gemini-4-neon.html">▶ 打开 v1</a> · 源码 <a href="v2/gemini-4-neon.html">v2</a>, <a href="v1/gemini-4-neon.html">v1</a>
     </td>
@@ -78,17 +66,13 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-night.webp" alt="Muse Spark 1.3 v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-morning.webp" width="32%" alt="Muse Spark 1.3 v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-blizzard.webp" width="32%" alt="Muse Spark 1.3 v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/muse-spark-1.3.html"><img src="screenshots/v1/muse-spark-1.3-night.webp" width="32%" alt="Muse Spark 1.3 v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-morning.webp" width="32%" alt="Muse Spark 1.3 v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-blizzard.webp" width="32%" alt="Muse Spark 1.3 v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/muse-spark-1.3.html"><img src="screenshots/v1/muse-spark-1.3-night.webp" width="32%" alt="Muse Spark 1.3 v1: 夜晚"></a><br>
       <b>Muse Spark 1.3</b> · Meta<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/muse-spark-1.3.html">▶ 打开 v1</a> · 源码 <a href="v2/muse-spark-1.3.html">v2</a>, <a href="v1/muse-spark-1.3.html">v1</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-night.webp" alt="Grok Bot v2: 夜晚"></a><br>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-morning.webp" width="32%" alt="Grok Bot v2: 清晨"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-blizzard.webp" width="32%" alt="Grok Bot v2: 暴风雪"></a>
-      <a href="https://liwang2013.github.io/christmas-snow-globe/v1/grok-bot.html"><img src="screenshots/v1/grok-bot-night.webp" width="32%" alt="Grok Bot v1: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-morning.webp" width="32%" alt="Grok Bot v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-blizzard.webp" width="32%" alt="Grok Bot v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/grok-bot.html"><img src="screenshots/v1/grok-bot-night.webp" width="32%" alt="Grok Bot v1: 夜晚"></a><br>
       <b>Grok Bot</b> · xAI<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/grok-bot.html">▶ 打开 v1</a> · 源码 <a href="v2/grok-bot.html">v2</a>, <a href="v1/grok-bot.html">v1</a>
     </td>
@@ -110,6 +94,8 @@ v2 提示词保留了 v1 的全部要求，并新增：
 - **六朵真正的云。** 蓬松的立体云朵，会飘动，也会随氛围变化。
 - **跟拍圣诞老人的镜头。** 触发“圣诞惊喜”后，从点击到他再次起飞，圣诞老人始终在画面里。
 - **对应的检查。** 雪橇必须避开月亮和云，惊喜流程要从十个以上不同时刻开始测试。
+
+[左右对比任意两颗雪球](https://liwang2013.github.io/christmas-snow-globe/?lang=zh#compare)，每边都可以单独选版本和模型。
 
 两个文件夹里的文件名相同，把地址中的 `/v2/` 换成 `/v1/` 就能看到另一个版本。
 

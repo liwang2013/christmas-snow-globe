@@ -117,9 +117,9 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 .info .btn{padding:7px 15px;font-size:15px}
 
 /* compare */
-.picks{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
-.picks select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}
-.picks .right{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.side{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.side select{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600}
 #cmp{--p:50%;position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0c1c38;touch-action:pan-y}
 #cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #cmp .r{clip-path:inset(0 0 0 var(--p))}
@@ -129,10 +129,11 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 #cmp:focus-within .bar::after{outline:3px solid var(--accent)}
 .tag{position:absolute;bottom:12px;padding:4px 12px;border-radius:8px;background:rgba(6,14,30,.85);color:#fff;font-size:14px;pointer-events:none}
 .tag.a{left:12px}.tag.b{right:12px}
-#live{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#live div{position:relative;aspect-ratio:4/5;max-height:80svh;width:100%;border-radius:14px;overflow:hidden;background:#0c1c38}
-#live iframe{width:100%;height:100%;border:0;display:block}
-#live .tag{bottom:auto;top:12px;left:12px}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pane{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#0c1c38}
+.pane img,.pane iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.pane iframe+.tag{bottom:auto;top:12px}
+#both{margin-top:14px;justify-content:center}
 [hidden]{display:none!important}
 
 /* chart */
@@ -164,11 +165,9 @@ footer{margin-top:120px;padding:36px 0 54px;border-top:1px solid var(--line);col
   #copy{order:2}
   #stand{--d:min(80vw,46svh)}
   .grid,.changes{grid-template-columns:minmax(0,1fr)}
-  .picks .right{margin-left:0}
-  #live{grid-template-columns:1fr}
-  #live div{aspect-ratio:1}
+  #pair[data-w=live]{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:480px){.seg button{padding:7px 11px}}
+@media (max-width:480px){.seg button{padding:7px 11px}.side{flex-direction:column;align-items:stretch}.side .seg button{flex:1}.sides,#pair{gap:8px}.side select{flex:none;padding:10px 8px;font-size:15px}.pane .tag{left:6px;bottom:6px;padding:2px 8px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#snow,#burst{display:none}}
 
 /* 1280 x 640 social card, taken by scripts/screenshot.mjs */
@@ -199,7 +198,7 @@ footer{margin-top:120px;padding:36px 0 54px;border-top:1px solid var(--line);col
       <p class="lede" data-i="lede">Eight AI models each built a living snow globe from one prompt, then went back and improved it. Sixteen little Christmases, all running in your browser.</p>
       <div class="row" style="margin-bottom:22px">
         <a class="btn primary" href="#gallery" data-i="ctaGallery">See all the globes</a>
-        <a class="btn" href="#compare" data-i="ctaCompare">Compare v1 and v2</a>
+        <a class="btn" href="#compare" data-i="ctaCompare">Compare side by side</a>
       </div>
       <div class="row"><div class="seg moods" role="group" aria-label="Mood">
         <button type="button" data-k="morning" data-i="morning">Morning</button><button type="button" data-k="noon" data-i="noon">Noon</button><button type="button" data-k="night" data-i="night">Night</button><button type="button" data-k="blizzard" data-i="blizzard">Blizzard</button>
@@ -241,19 +240,19 @@ footer{margin-top:120px;padding:36px 0 54px;border-top:1px solid var(--line);col
   </section>
 
   <section id="compare" class="wrap">
-    <div class="head"><div><h2 data-i="cTitle">Before and after</h2>
-      <p class="sub" data-i="cSub">Drag the divider to see what a second pass changed, or pick any two globes. Run them live to orbit both and call Santa to both at once.</p></div></div>
-    <div class="picks">
-      <select id="selA" aria-label="Left globe"></select>
-      <select id="selB" aria-label="Right globe"></select>
-      <div class="right">
-        <button class="btn" type="button" id="santa" data-i="santa" hidden>Call Santa to both</button>
-        <button class="btn" type="button" id="shakeBoth" data-i="shakeBoth" hidden>Shake both</button>
-        <button class="btn primary" type="button" id="run">Run both live</button>
-      </div>
+    <div class="head"><div><h2 data-i="cTitle">Side by side</h2>
+      <p class="sub" data-i="cSub">Pick a version and a model for each side. Slide one over the other, or run both live and call Santa to both at once.</p></div>
+      <div class="seg" id="view" role="group" aria-label="How to compare"><button type="button" data-w="pair" data-i="wPair">Side by side</button><button type="button" data-w="slide" data-i="wSlide">Slider</button><button type="button" data-w="live" data-i="wLive">Run live</button></div></div>
+    <div class="sides">
+      <div class="side" data-side="0"><div class="seg" role="group" aria-label="Left version"><button type="button" data-v="v1">v1</button><button type="button" data-v="v2">v2</button></div><select aria-label="Left model"></select></div>
+      <div class="side" data-side="1"><div class="seg" role="group" aria-label="Right version"><button type="button" data-v="v1">v1</button><button type="button" data-v="v2">v2</button></div><select aria-label="Right model"></select></div>
     </div>
-    <div id="cmp"><img class="l" alt=""><img class="r" alt=""><div class="bar"></div><span class="tag a"></span><span class="tag b"></span><input type="range" min="0" max="100" value="50" aria-label="Divider position"></div>
-    <div id="live" hidden></div>
+    <div id="pair"></div>
+    <div id="cmp" hidden><img class="l" alt=""><img class="r" alt=""><div class="bar"></div><span class="tag a"></span><span class="tag b"></span><input type="range" min="0" max="100" value="50" aria-label="Divider position"></div>
+    <div class="row" id="both" hidden>
+      <button class="btn primary" type="button" id="santa" data-i="santa">Call Santa to both</button>
+      <button class="btn" type="button" id="shakeBoth" data-i="shakeBoth">Shake both</button>
+    </div>
   </section>
 
   <section class="wrap">
@@ -472,13 +471,13 @@ const CHART_ZH = {"title":"耗时与 HTML 大小","x":"耗时（分钟）","y":"
 const ZH = {
   brand:'圣诞雪球', navGallery:'画廊', navCompare:'对比', navResults:'结果',
   h1:'来，摇一摇。', lede:'八个 AI 模型用同一份提示词各做了一颗活的雪球，再回头把它改得更好。十六个小小的圣诞节，都在你的浏览器里。',
-  ctaGallery:'看全部雪球', ctaCompare:'对比 v1 和 v2',
+  ctaGallery:'看全部雪球', ctaCompare:'左右对比',
   morning:'清晨', noon:'正午', night:'夜晚', blizzard:'暴风雪',
   openLive:'在线打开这颗雪球', hint:'点击或拖动玻璃球，每摇一次换一个模型。',
   gTitle:'十六颗雪球', gSub:'点击图片在线打开。进去后按 1 到 4 换氛围，按 G 召唤圣诞老人，按 S 摇晃。',
   open:'打开', build:'从零生成', revise:'修改耗时',
-  cTitle:'改前改后', cSub:'拖动分隔线，看第二轮改了什么，也可以任选两颗雪球。实时运行后，两边都能旋转，还能同时召唤圣诞老人。',
-  santa:'同时召唤圣诞老人', shakeBoth:'一起摇', run:'同时实时运行', stop:'回到截图',
+  cTitle:'左右对比', cSub:'每边各选一个版本和模型。可以拖动分隔线重叠着看，也可以让两边实时运行，同时召唤圣诞老人。',
+  wPair:'并排', wSlide:'拖动分隔', wLive:'实时运行', santa:'同时召唤圣诞老人', shakeBoth:'一起摇',
   pTitle:'第二版提示词多要了什么', pSub:'两个版本共用一份很长的需求：同样的小屋、圣诞树、动物、氛围和规则。做 v2 时，每个模型从自己的 v1 代码出发，并收到这些新要求。',
   p1:'阅读 v1 提示词', p2:'阅读 v2 提示词',
   c1t:'转到哪都在的月亮', c1p:'玻璃球里一颗有环形山的实心球体。v1 的月亮属于天空的一部分，镜头一转就可能消失。',
@@ -493,7 +492,7 @@ const ZH = {
 };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const EN = { open:'Open', build:'built in', revise:'revised in', run:'Run both live', stop:'Back to pictures' };
+const EN = { open:'Open', build:'built in', revise:'revised in' };
 $$('[data-i]').forEach(el => EN[el.dataset.i] = el.textContent);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
@@ -650,39 +649,53 @@ if (!calm) {
 }
 
 /* ---------- compare ---------- */
-const selA = $('#selA'), selB = $('#selB'), cmp = $('#cmp'), live = $('#live');
-selA.innerHTML = selB.innerHTML = MODELS.map(m => `<optgroup label="${m.name}"><option value="v1/${m.id}">${m.name} v1</option><option value="v2/${m.id}">${m.name} v2</option></optgroup>`).join('');
-selA.value = 'v1/' + MODELS[0].id; selB.value = 'v2/' + MODELS[0].id;
-const nameOf = sel => sel.selectedOptions[0].text;
-function drawCompare() {
-  [[selA, '.l', '.a'], [selB, '.r', '.b']].forEach(([sel, img, tag]) => {
-    const [v, id] = sel.value.split('/'), src = shot(v, id), el = $(img, cmp);
-    if (el.getAttribute('src') !== src) el.src = src;
-    el.alt = `${nameOf(sel)}, ${t(mood)}`; $(tag, cmp).textContent = nameOf(sel);
-  });
-}
-$('input', cmp).oninput = e => cmp.style.setProperty('--p', e.target.value + '%');
+const cmp = $('#cmp'), pair = $('#pair'), sideEls = $$('.side');
+const sides = [{ v:'v2', id:'claude-opus-5.6' }, { v:'v2', id:'gpt-6.3-astra' }];
+let view = 'pair';
+const nameOf = s => `${byId[s.id].name} ${s.v}`;
 // The globes answer to the same keys, so one key press can drive both frames.
-function press(key, frames = $$('iframe', live)) {
+function press(key, frames = $$('iframe', pair)) {
   const code = key >= '0' && key <= '9' ? 'Digit' + key : 'Key' + key.toUpperCase();
-  frames.forEach(f => { try { const d = f.contentDocument; d.body.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown', { key, code, keyCode:key.toUpperCase().charCodeAt(0), bubbles:true })); } catch {} });
+  frames.forEach(f => { try { f.contentDocument.body.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown', { key, code, keyCode:key.toUpperCase().charCodeAt(0), bubbles:true })); } catch {} });
 }
-let running = false;
-function drawLive() {
-  live.innerHTML = running ? [selA, selB].map(s => `<div><iframe src="${s.value}.html" title="${nameOf(s)}" allow="fullscreen"></iframe><span class="tag">${nameOf(s)}</span></div>`).join('') : '';
-  $$('iframe', live).forEach(f => {
-    const wait = setInterval(() => {
-      if (!f.isConnected) return clearInterval(wait);
-      let ready; try { ready = f.contentWindow.__globe; } catch { ready = true; }
-      if (ready) { clearInterval(wait); setTimeout(() => press(String(MOODS.indexOf(mood) + 1), [f]), 800); }
-    }, 300);
+function runLive(pane, s) {
+  const src = `${s.v}/${s.id}.html`;
+  if ($('iframe', pane)?.getAttribute('src') === src) return; // leave the other side running
+  pane.innerHTML = `<iframe src="${src}" title="${nameOf(s)}" allow="fullscreen"></iframe><span class="tag a">${nameOf(s)}</span>`;
+  const f = $('iframe', pane), wait = setInterval(() => {
+    if (!f.isConnected) return clearInterval(wait);
+    let ready; try { ready = f.contentWindow.__globe; } catch { ready = true; }
+    if (ready) { clearInterval(wait); setTimeout(() => press(String(MOODS.indexOf(mood) + 1), [f]), 800); }
+  }, 300);
+}
+function drawCompare() {
+  sideEls.forEach((el, i) => {
+    $('select', el).value = sides[i].id;
+    $$('button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === sides[i].v));
   });
-  live.hidden = $('#santa').hidden = $('#shakeBoth').hidden = !running; cmp.hidden = running;
-  $('#run').textContent = t(running ? 'stop' : 'run');
+  $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === view));
+  pair.hidden = view === 'slide'; cmp.hidden = view !== 'slide'; $('#both').hidden = view !== 'live';
+  if (view === 'live') {
+    if (pair.dataset.w !== 'live') pair.innerHTML = '<div class="pane"></div><div class="pane"></div>';
+    sides.forEach((s, i) => runLive(pair.children[i], s));
+  } else {
+    pair.innerHTML = view === 'pair' ? sides.map(s => `<a class="pane" href="${s.v}/${s.id}.html"><img src="${shot(s.v, s.id)}" alt="${nameOf(s)}, ${t(mood)}"><span class="tag a">${nameOf(s)}</span></a>`).join('') : '';
+  }
+  pair.dataset.w = view;
+  sides.forEach((s, i) => {
+    const img = $(i ? '.r' : '.l', cmp), src = shot(s.v, s.id);
+    if (view === 'slide' && img.getAttribute('src') !== src) img.src = src;
+    img.alt = `${nameOf(s)}, ${t(mood)}`; $(i ? '.b' : '.a', cmp).textContent = nameOf(s);
+  });
 }
-$('#run').onclick = () => { running = !running; drawLive(); };
+sideEls.forEach((el, i) => {
+  $('select', el).innerHTML = MODELS.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+  $('select', el).onchange = e => { sides[i].id = e.target.value; drawCompare(); };
+  $('.seg', el).onclick = e => { if (e.target.dataset.v) { sides[i].v = e.target.dataset.v; drawCompare(); } };
+});
+$('#view').onclick = e => { if (e.target.dataset.w) { view = e.target.dataset.w; drawCompare(); } };
+$('input', cmp).oninput = e => cmp.style.setProperty('--p', e.target.value + '%');
 $('#santa').onclick = () => press('g'); $('#shakeBoth').onclick = () => press('s');
-selA.onchange = selB.onchange = () => { drawCompare(); if (running) drawLive(); };
 
 /* ---------- results ---------- */
 $('#rows').innerHTML = MODELS.map(m => `<tr><td>${m.name}</td><td>${m.effort}</td><td class="n">${m.v1.time}</td><td class="n">${m.v2.time}</td><td class="n"><a href="v1/${m.id}.html">${m.v1.kb}</a></td><td class="n"><a href="v2/${m.id}.html">${m.v2.kb}</a></td></tr>`).join('');
@@ -703,7 +716,7 @@ $$('a', svg).forEach(a => {
 });
 
 /* ---------- mood and language ---------- */
-function redraw() { cards.forEach(drawCard); show(current); drawCompare(); $('#run').textContent = t(running ? 'stop' : 'run'); }
+function redraw() { cards.forEach(drawCard); show(current); drawCompare(); }
 function setMood(k) {
   mood = k; document.documentElement.dataset.mood = k;
   $$('.moods button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
