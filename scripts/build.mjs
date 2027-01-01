@@ -22,7 +22,7 @@ const LABEL = {
   'claude-opus-5.6': [0, -24, 'middle'], 'claude-sonnet-5.6': [0, -24, 'middle'],
   'gpt-6.3-astra': [-20, 6, 'end'], 'gpt-6.2-sol': [20, 6, 'start'],
   'gemini-helium': [20, 6, 'start'], 'gemini-4-neon': [-20, 6, 'end'],
-  'deepseek-v4.1-flash': [0, -24, 'middle'], 'muse-spark-1.3': [0, -24, 'middle'], 'grok-bot': [20, 14, 'start'],
+  'deepseek-v4.1-flash-1214': [0, -24, 'middle'], 'muse-spark-1.3': [0, -24, 'middle'], 'grok-bot': [20, 14, 'start'],
 };
 
 const { models: raw } = JSON.parse(await readFile(root + 'results.json', 'utf8'));
