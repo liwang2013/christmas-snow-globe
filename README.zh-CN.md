@@ -2,12 +2,12 @@
 
 [English](README.md) · **简体中文**
 
-一个可视化的**大模型评测**。八个模型拿到同一份提示词：用 **Three.js** 做一颗活的圣诞雪球，全部写进一个可离线运行的 HTML 文件。随后，每个模型再按改进后的提示词修改自己的作品。十六颗雪球都能直接在浏览器里玩。
+一个可视化的**大模型评测**。九个模型拿到同一份提示词：用 **Three.js** 做一颗活的圣诞雪球，全部写进一个可离线运行的 HTML 文件。随后，每个模型再按改进后的提示词修改自己的作品。十八颗雪球都能直接在浏览器里玩。
 
 <p align="center">
   <a href="https://liwang2013.github.io/christmas-snow-globe/?lang=zh"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="screenshots/banner-zh-still.webp">
-    <img src="screenshots/banner-zh.webp" width="100%" alt="八颗圣诞雪球的幻灯片，每个 AI 模型一颗。点击打开在线画廊。">
+    <img src="screenshots/banner-zh.webp" width="100%" alt="九颗圣诞雪球的幻灯片，每个 AI 模型一颗。点击打开在线画廊。">
   </picture></a>
 </p>
 
@@ -65,11 +65,19 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/deepseek-v4.1-flash.html"><img src="screenshots/v2/deepseek-v4.1-flash-night.webp" alt="DeepSeek V4.1 Flash v2: 夜晚"></a><br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/deepseek-v4.1-flash.html"><img src="screenshots/v2/deepseek-v4.1-flash-morning.webp" width="32%" alt="DeepSeek V4.1 Flash v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/deepseek-v4.1-flash.html"><img src="screenshots/v2/deepseek-v4.1-flash-blizzard.webp" width="32%" alt="DeepSeek V4.1 Flash v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/deepseek-v4.1-flash.html"><img src="screenshots/v1/deepseek-v4.1-flash-night.webp" width="32%" alt="DeepSeek V4.1 Flash v1: 夜晚"></a><br>
+      <b>DeepSeek V4.1 Flash</b> · DeepSeek<br>
+      <a href="https://liwang2013.github.io/christmas-snow-globe/v2/deepseek-v4.1-flash.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/deepseek-v4.1-flash.html">▶ 打开 v1</a> · 源码 <a href="v2/deepseek-v4.1-flash.html">v2</a>, <a href="v1/deepseek-v4.1-flash.html">v1</a>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-night.webp" alt="Muse Spark 1.3 v2: 夜晚"></a><br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-morning.webp" width="32%" alt="Muse Spark 1.3 v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html"><img src="screenshots/v2/muse-spark-1.3-blizzard.webp" width="32%" alt="Muse Spark 1.3 v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/muse-spark-1.3.html"><img src="screenshots/v1/muse-spark-1.3-night.webp" width="32%" alt="Muse Spark 1.3 v1: 夜晚"></a><br>
       <b>Muse Spark 1.3</b> · Meta<br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/muse-spark-1.3.html">▶ 打开 v2</a> · <a href="https://liwang2013.github.io/christmas-snow-globe/v1/muse-spark-1.3.html">▶ 打开 v1</a> · 源码 <a href="v2/muse-spark-1.3.html">v2</a>, <a href="v1/muse-spark-1.3.html">v1</a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-night.webp" alt="Grok Bot v2: 夜晚"></a><br>
       <a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-morning.webp" width="32%" alt="Grok Bot v2: 清晨"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v2/grok-bot.html"><img src="screenshots/v2/grok-bot-blizzard.webp" width="32%" alt="Grok Bot v2: 暴风雪"><img src="screenshots/gap.png" width="2%" alt=""></a><a href="https://liwang2013.github.io/christmas-snow-globe/v1/grok-bot.html"><img src="screenshots/v1/grok-bot-night.webp" width="32%" alt="Grok Bot v1: 夜晚"></a><br>
@@ -101,7 +109,7 @@ v2 提示词保留了 v1 的全部要求，并新增：
 
 ## 结果
 
-<img src="charts/time-vs-size.zh-CN.svg" width="100%" alt="八个模型的耗时与 HTML 大小散点图，箭头从 v1 指向 v2">
+<img src="charts/time-vs-size.zh-CN.svg" width="100%" alt="九个模型的耗时与 HTML 大小散点图，箭头从 v1 指向 v2">
 
 <!-- results:start -->
 | 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 订阅档位 | v1 周额度 | v2 周额度 |
@@ -112,6 +120,7 @@ v2 提示词保留了 v1 的全部要求，并新增：
 | GPT 6.2 Sol | OpenAI | xhigh | 38m | 43m 59s | 603.1 | 667.3 | Plus | 9% | 13% |
 | Gemini Helium | Google | xhigh | 40m 21s | 45m 41s | 856.1 | 903.6 | Pro | 8% | 8% |
 | Gemini 4 Neon | Google | high | 35m 2s | 25m 14s | 816.3 | 851.4 | Pro | 6% | 4% |
+| DeepSeek V4.1 Flash | DeepSeek | max | 63m 12s | 44m 7s | 1010.1 | 1021.7 | Free | N/A | N/A |
 | Muse Spark 1.3 | Meta | default | 54m | 40m | 724.2 | 735.8 | Free | N/A | N/A |
 | Grok Bot | xAI | default | 30m | 35m | 688.0 | 707.9 | Premium | 6% | 13% |
 <!-- results:end -->

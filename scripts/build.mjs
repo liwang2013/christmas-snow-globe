@@ -22,7 +22,7 @@ const LABEL = {
   'claude-opus-5.6': [0, -24, 'middle'], 'claude-sonnet-5.6': [0, -24, 'middle'],
   'gpt-6.3-astra': [-20, 6, 'end'], 'gpt-6.2-sol': [20, 6, 'start'],
   'gemini-helium': [20, 6, 'start'], 'gemini-4-neon': [-20, 6, 'end'],
-  'muse-spark-1.3': [0, -24, 'middle'], 'grok-bot': [20, 14, 'start'],
+  'deepseek-v4.1-flash': [0, -24, 'middle'], 'muse-spark-1.3': [0, -24, 'middle'], 'grok-bot': [20, 14, 'start'],
 };
 
 const { models: raw } = JSON.parse(await readFile(root + 'results.json', 'utf8'));
@@ -39,24 +39,24 @@ const TEXT = {
   en: {
     title: 'Time and HTML size', x: 'Time (minutes)', y: 'HTML size (KB), axis starts at 550',
     v1: 'v1, built from scratch', v2: 'v2, time spent revising v1',
-    desc: 'Scatter plot of eight models. Hollow baubles are v1 builds from scratch, solid baubles are v2 revisions of the same code, and an arrow joins the two. Exact values are in the results table.',
+    desc: 'Scatter plot of nine models. Hollow baubles are v1 builds from scratch, solid baubles are v2 revisions of the same code, and an arrow joins the two. Exact values are in the results table.',
   },
   zh: {
     title: '耗时与 HTML 大小', x: '耗时（分钟）', y: 'HTML 大小（KB），纵轴从 550 开始',
     v1: 'v1：从零生成', v2: 'v2：在 v1 上修改的耗时',
-    desc: '八个模型的散点图。空心挂球是从零生成的 v1，实心挂球是在同一份代码上修改的 v2，箭头连接两者。准确数值见结果表。',
+    desc: '九个模型的散点图。空心挂球是从零生成的 v1，实心挂球是在同一份代码上修改的 v2，箭头连接两者。准确数值见结果表。',
   },
 };
 const W = 1200, H = 760, L = 84, R = 1160, T = 96, B = 672;
 const X = min => L + (min / 70) * (R - L);
-const Y = k => B - ((k - 550) / 450) * (B - T);
+const Y = k => B - ((k - 550) / 500) * (B - T);
 const n = v => Number(v.toFixed(1));
 
 function chart(t, { interactive = false } = {}) {
   // In index.html the text carries data-i so the language switch can reach it.
   const i = key => (interactive ? ` data-i="ch_${key}"` : '');
   const grid = [];
-  for (let k = 550; k <= 1000; k += 50) grid.push(`<path d="M${L} ${n(Y(k))}H${R}" stroke="#fff" stroke-opacity="${k === 550 ? .35 : .09}"/>${k % 100 ? '' : `<text x="${L - 12}" y="${n(Y(k)) + 6}" text-anchor="end">${k === 1000 ? '1,000' : k}</text>`}`);
+  for (let k = 550; k <= 1050; k += 50) grid.push(`<path d="M${L} ${n(Y(k))}H${R}" stroke="#fff" stroke-opacity="${k === 550 ? .35 : .09}"/>${k % 100 ? '' : `<text x="${L - 12}" y="${n(Y(k)) + 6}" text-anchor="end">${k === 1000 ? '1,000' : k}</text>`}`);
   for (let m = 0; m <= 70; m += 10) grid.push(`<path d="M${n(X(m))} ${B}v7" stroke="#fff" stroke-opacity=".35"/><text x="${n(X(m))}" y="${B + 28}" text-anchor="middle">${m}</text>`);
 
   const bauble = (x, y, color, solid) => `<g transform="translate(${n(x)} ${n(y)})"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/>${solid

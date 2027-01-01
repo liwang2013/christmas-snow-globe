@@ -43,7 +43,7 @@ body{width:1280px;height:772px;background:transparent;font-family:system-ui,-app
 #side{position:absolute;left:20px;top:76px;width:150px;height:676px;display:flex;flex-direction:column;justify-content:space-between}
 #side div{display:flex;align-items:center;gap:10px;font-size:17px;color:#8f9dba}
 #side span{width:14px;text-align:right}
-#side img{width:118px;height:74px;border-radius:6px;opacity:.55}
+#side img{width:108px;height:67.5px;border-radius:6px;opacity:.55}
 #side .on{color:#f0c66b;font-weight:700}
 #side .on img{opacity:1;outline:4px solid #f0c66b;outline-offset:1px}
 #view{position:absolute;left:190px;top:76px;width:1070px;height:676px;border-radius:12px;overflow:hidden}

@@ -1,20 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="ct cd" fill="none" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">
-<title id="ct">Time and HTML size</title><desc id="cd">Scatter plot of eight models. Hollow baubles are v1 builds from scratch, solid baubles are v2 revisions of the same code, and an arrow joins the two. Exact values are in the results table.</desc>
+<title id="ct">Time and HTML size</title><desc id="cd">Scatter plot of nine models. Hollow baubles are v1 builds from scratch, solid baubles are v2 revisions of the same code, and an arrow joins the two. Exact values are in the results table.</desc>
 <rect width="1200" height="760" rx="16" fill="#0e1b33"/>
 <g fill="#b9c4da"><text x="84" y="44" font-weight="600">HTML size (KB), axis starts at 550</text>
 <text x="622" y="738" text-anchor="middle" font-weight="600">Time (minutes)</text>
 <g transform="translate(664 38)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#b9c4da" stroke-width="3"/></g><text x="684" y="44">v1, built from scratch</text>
 <g transform="translate(900 38)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#b9c4da" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g><text x="920" y="44">v2, time spent revising v1</text>
 <path d="M84 672H1160" stroke="#fff" stroke-opacity="0.35"/>
-<path d="M84 608H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="614" text-anchor="end">600</text>
-<path d="M84 544H1160" stroke="#fff" stroke-opacity="0.09"/>
-<path d="M84 480H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="486" text-anchor="end">700</text>
-<path d="M84 416H1160" stroke="#fff" stroke-opacity="0.09"/>
-<path d="M84 352H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="358" text-anchor="end">800</text>
-<path d="M84 288H1160" stroke="#fff" stroke-opacity="0.09"/>
-<path d="M84 224H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="230" text-anchor="end">900</text>
-<path d="M84 160H1160" stroke="#fff" stroke-opacity="0.09"/>
-<path d="M84 96H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="102" text-anchor="end">1,000</text>
+<path d="M84 614.4H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="620.4" text-anchor="end">600</text>
+<path d="M84 556.8H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 499.2H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="505.2" text-anchor="end">700</text>
+<path d="M84 441.6H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 384H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="390" text-anchor="end">800</text>
+<path d="M84 326.4H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 268.8H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="274.8" text-anchor="end">900</text>
+<path d="M84 211.2H1160" stroke="#fff" stroke-opacity="0.09"/>
+<path d="M84 153.6H1160" stroke="#fff" stroke-opacity="0.09"/><text x="72" y="159.6" text-anchor="end">1,000</text>
+<path d="M84 96H1160" stroke="#fff" stroke-opacity="0.09"/>
 <path d="M84 672v7" stroke="#fff" stroke-opacity=".35"/><text x="84" y="700" text-anchor="middle">0</text>
 <path d="M237.7 672v7" stroke="#fff" stroke-opacity=".35"/><text x="237.7" y="700" text-anchor="middle">10</text>
 <path d="M391.4 672v7" stroke="#fff" stroke-opacity=".35"/><text x="391.4" y="700" text-anchor="middle">20</text>
@@ -23,36 +24,40 @@
 <path d="M852.6 672v7" stroke="#fff" stroke-opacity=".35"/><text x="852.6" y="700" text-anchor="middle">50</text>
 <path d="M1006.3 672v7" stroke="#fff" stroke-opacity=".35"/><text x="1006.3" y="700" text-anchor="middle">60</text>
 <path d="M1160 672v7" stroke="#fff" stroke-opacity=".35"/><text x="1160" y="700" text-anchor="middle">70</text></g>
-<g class="m" data-m="claude-opus-5.6"><path d="M1099.9 153.2L260.7 141.2" stroke="#338ced" stroke-width="2" stroke-opacity=".7"/><path d="M252.7 141.1L262.7 136.2L262.6 146.2Z" fill="#338ced"/>
-<g transform="translate(1113.9 153.4)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#338ced" stroke-width="3"/></g>
-<g transform="translate(235.7 140.8)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#338ced" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="235.7" y="116.8" text-anchor="middle" fill="#f4f1e8" font-weight="600">Claude Opus 5.6</text></g>
-<g class="m" data-m="claude-sonnet-5.6"><path d="M792.5 388.5L259.6 379.8" stroke="#e76624" stroke-width="2" stroke-opacity=".7"/><path d="M251.6 379.7L261.7 374.9L261.6 384.9Z" fill="#e76624"/>
-<g transform="translate(806.5 388.7)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#e76624" stroke-width="3"/></g>
-<g transform="translate(234.6 379.4)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#e76624" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="234.6" y="355.4" text-anchor="middle" fill="#f4f1e8" font-weight="600">Claude Sonnet 5.6</text></g>
-<g class="m" data-m="gpt-6.3-astra"><path d="M503.7 588.9L459.9 536.3" stroke="#00a888" stroke-width="2" stroke-opacity=".7"/><path d="M454.8 530.1L465 534.6L457.4 541Z" fill="#00a888"/>
-<g transform="translate(512.6 599.7)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#00a888" stroke-width="3"/></g>
-<g transform="translate(443.9 517.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#00a888" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="423.9" y="523.1" text-anchor="end" fill="#f4f1e8" font-weight="600">GPT 6.3 Astra</text></g>
-<g class="m" data-m="gpt-6.2-sol"><path d="M678.6 594.8L741.4 538.5" stroke="#d28e05" stroke-width="2" stroke-opacity=".7"/><path d="M747.4 533.2L743.3 543.6L736.6 536.1Z" fill="#d28e05"/>
-<g transform="translate(668.1 604.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#d28e05" stroke-width="3"/></g>
-<g transform="translate(760.1 521.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#d28e05" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="780.1" y="527.9" text-anchor="start" fill="#f4f1e8" font-weight="600">GPT 6.2 Sol</text></g>
-<g class="m" data-m="gemini-helium"><path d="M715.5 271.8L766.1 234.2" stroke="#e24d8b" stroke-width="2" stroke-opacity=".7"/><path d="M772.6 229.5L767.5 239.4L761.6 231.4Z" fill="#e24d8b"/>
-<g transform="translate(704.2 280.2)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#e24d8b" stroke-width="3"/></g>
-<g transform="translate(786.2 219.3)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#e24d8b" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="806.2" y="225.3" text-anchor="start" fill="#f4f1e8" font-weight="600">Gemini Helium</text></g>
-<g class="m" data-m="gemini-4-neon"><path d="M609.1 327.1L495.8 293.4" stroke="#0aac23" stroke-width="2" stroke-opacity=".7"/><path d="M488.2 291.1L499.2 289.2L496.3 298.7Z" fill="#0aac23"/>
-<g transform="translate(622.5 331.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#0aac23" stroke-width="3"/></g>
-<g transform="translate(471.9 286.2)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#0aac23" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="451.9" y="292.2" text-anchor="end" fill="#f4f1e8" font-weight="600">Gemini 4 Neon</text></g>
-<g class="m" data-m="muse-spark-1.3"><path d="M900.1 448.1L723.8 435.9" stroke="#9887ef" stroke-width="2" stroke-opacity=".7"/><path d="M715.8 435.3L726.1 431L725.4 441Z" fill="#9887ef"/>
-<g transform="translate(914.1 449.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#9887ef" stroke-width="3"/></g>
-<g transform="translate(698.9 434.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#9887ef" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="698.9" y="410.1" text-anchor="middle" fill="#f4f1e8" font-weight="600">Muse Spark 1.3</text></g>
-<g class="m" data-m="grok-bot"><path d="M558.4 491L598.3 477.8" stroke="#eb6263" stroke-width="2" stroke-opacity=".7"/><path d="M605.9 475.3L597.9 483.2L594.8 473.7Z" fill="#eb6263"/>
-<g transform="translate(545.1 495.4)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#eb6263" stroke-width="3"/></g>
-<g transform="translate(622 469.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#eb6263" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
-<text class="name" x="642" y="483.9" text-anchor="start" fill="#f4f1e8" font-weight="600">Grok Bot</text></g>
+<g class="m" data-m="claude-opus-5.6"><path d="M1099.9 205.1L260.7 194.3" stroke="#338ced" stroke-width="2" stroke-opacity=".7"/><path d="M252.7 194.2L262.7 189.3L262.6 199.3Z" fill="#338ced"/>
+<g transform="translate(1113.9 205.3)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#338ced" stroke-width="3"/></g>
+<g transform="translate(235.7 193.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#338ced" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="235.7" y="169.9" text-anchor="middle" fill="#f4f1e8" font-weight="600">Claude Opus 5.6</text></g>
+<g class="m" data-m="claude-sonnet-5.6"><path d="M792.5 416.9L259.6 409" stroke="#e76624" stroke-width="2" stroke-opacity=".7"/><path d="M251.6 408.9L261.7 404.1L261.6 414.1Z" fill="#e76624"/>
+<g transform="translate(806.5 417.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#e76624" stroke-width="3"/></g>
+<g transform="translate(234.6 408.7)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#e76624" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="234.6" y="384.7" text-anchor="middle" fill="#f4f1e8" font-weight="600">Claude Sonnet 5.6</text></g>
+<g class="m" data-m="gpt-6.3-astra"><path d="M503.1 596.6L460.9 550.9" stroke="#00a888" stroke-width="2" stroke-opacity=".7"/><path d="M455.5 545L465.9 549L458.6 555.8Z" fill="#00a888"/>
+<g transform="translate(512.6 606.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#00a888" stroke-width="3"/></g>
+<g transform="translate(443.9 532.6)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#00a888" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="423.9" y="538.6" text-anchor="end" fill="#f4f1e8" font-weight="600">GPT 6.3 Astra</text></g>
+<g class="m" data-m="gpt-6.2-sol"><path d="M679 602.1L740.6 552.5" stroke="#d28e05" stroke-width="2" stroke-opacity=".7"/><path d="M746.8 547.5L742.2 557.7L735.9 549.9Z" fill="#d28e05"/>
+<g transform="translate(668.1 610.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#d28e05" stroke-width="3"/></g>
+<g transform="translate(760.1 536.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#d28e05" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="780.1" y="542.9" text-anchor="start" fill="#f4f1e8" font-weight="600">GPT 6.2 Sol</text></g>
+<g class="m" data-m="gemini-helium"><path d="M715.9 311.6L765.4 278.5" stroke="#e24d8b" stroke-width="2" stroke-opacity=".7"/><path d="M772.1 274L766.5 283.8L761 275.4Z" fill="#e24d8b"/>
+<g transform="translate(704.2 319.3)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#e24d8b" stroke-width="3"/></g>
+<g transform="translate(786.2 264.6)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#e24d8b" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="806.2" y="270.6" text-anchor="start" fill="#f4f1e8" font-weight="600">Gemini Helium</text></g>
+<g class="m" data-m="gemini-4-neon"><path d="M609 361.6L496 331.3" stroke="#0aac23" stroke-width="2" stroke-opacity=".7"/><path d="M488.3 329.2L499.2 327L496.7 336.6Z" fill="#0aac23"/>
+<g transform="translate(622.5 365.2)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#0aac23" stroke-width="3"/></g>
+<g transform="translate(471.9 324.8)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#0aac23" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="451.9" y="330.8" text-anchor="end" fill="#f4f1e8" font-weight="600">Gemini 4 Neon</text></g>
+<g class="m" data-m="deepseek-v4.1-flash"><path d="M1041.5 141.3L787.1 129.8" stroke="#7fe3f0" stroke-width="2" stroke-opacity=".7"/><path d="M779.1 129.4L789.3 124.9L788.9 134.9Z" fill="#7fe3f0"/>
+<g transform="translate(1055.5 141.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#7fe3f0" stroke-width="3"/></g>
+<g transform="translate(762.1 128.6)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#7fe3f0" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="762.1" y="104.6" text-anchor="middle" fill="#f4f1e8" font-weight="600">DeepSeek V4.1 Flash</text></g>
+<g class="m" data-m="muse-spark-1.3"><path d="M900.1 470.5L723.8 459.5" stroke="#9887ef" stroke-width="2" stroke-opacity=".7"/><path d="M715.8 459L726.1 454.6L725.5 464.6Z" fill="#9887ef"/>
+<g transform="translate(914.1 471.4)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#9887ef" stroke-width="3"/></g>
+<g transform="translate(698.9 457.9)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#9887ef" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="698.9" y="433.9" text-anchor="middle" fill="#f4f1e8" font-weight="600">Muse Spark 1.3</text></g>
+<g class="m" data-m="grok-bot"><path d="M558.6 509.1L598 497.3" stroke="#eb6263" stroke-width="2" stroke-opacity=".7"/><path d="M605.7 495L597.6 502.6L594.7 493.1Z" fill="#eb6263"/>
+<g transform="translate(545.1 513.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="10" fill="#0e1b33" stroke="#eb6263" stroke-width="3"/></g>
+<g transform="translate(622 490.1)"><rect x="-3.5" y="-16" width="7" height="6" rx="1.5" fill="#e9c46a"/><circle r="11" fill="#eb6263" stroke="#0e1b33" stroke-width="2"/><circle cx="-3.6" cy="-4" r="2.6" fill="#fff" fill-opacity=".75"/></g>
+<text class="name" x="642" y="504.1" text-anchor="start" fill="#f4f1e8" font-weight="600">Grok Bot</text></g>
 </svg>
