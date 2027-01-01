@@ -2,12 +2,10 @@
 //   charts/time-vs-size.svg and charts/time-vs-size.zh-CN.svg
 //   the gallery and the table in both READMEs
 //   the model list and the interactive chart in index.html
-//   the ?v= version on the README banner and chart (run banner.mjs first if the banner changes)
 //
 //   node scripts/build.mjs
 //
 // Durations, plans, quota and bauble colors live in results.json. File sizes are read from the HTML files themselves.
-import { createHash } from 'node:crypto';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -132,18 +130,8 @@ const edit = async (file, change) => writeFile(root + file, change(await readFil
 
 await writeFile(root + 'charts/time-vs-size.svg', chart(TEXT.en) + '\n');
 await writeFile(root + 'charts/time-vs-size.zh-CN.svg', chart(TEXT.zh) + '\n');
-// Browsers keep showing a cached banner or chart while its address stays the same,
-// so the address carries a hash of the file.
-const PICTURE = /((?:screenshots\/banner|charts\/time)[\w.-]+\.(?:webp|svg))(?:\?v=\w+)?/g;
-const hashes = {};
-for (const lang of ['README.md', 'README.zh-CN.md']) {
-  for (const [, file] of (await readFile(root + lang, 'utf8')).matchAll(PICTURE)) {
-    hashes[file] = createHash('sha256').update(await readFile(root + file)).digest('hex').slice(0, 8);
-  }
-}
-const stamp = s => s.replace(PICTURE, (_, file) => `${file}?v=${hashes[file]}`);
-await edit('README.md', s => stamp(fill(fill(s, 'gallery', gallery('en')), 'results', table('en'))));
-await edit('README.zh-CN.md', s => stamp(fill(fill(s, 'gallery', gallery('zh')), 'results', table('zh'))));
+await edit('README.md', s => fill(fill(s, 'gallery', gallery('en')), 'results', table('en')));
+await edit('README.zh-CN.md', s => fill(fill(s, 'gallery', gallery('zh')), 'results', table('zh')));
 await edit('index.html', s => fill(
   fill(s, 'chart', chart(TEXT.en, { interactive: true })),
   'models',

@@ -6,8 +6,8 @@ A visual **LLM benchmark**. Nine models got the same prompt: build a living Chri
 
 <p align="center">
   <a href="https://liwang2013.github.io/christmas-snow-globe/"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="screenshots/banner-en-still.webp?v=b2cd5719">
-    <img src="screenshots/banner-en.webp?v=441d1596" width="100%" alt="Slideshow of nine Christmas snow globes, one per AI model. Click to open the live gallery.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="screenshots/banner-en-still.webp">
+    <img src="screenshots/banner-en.webp" width="100%" alt="Slideshow of nine Christmas snow globes, one per AI model. Click to open the live gallery.">
   </picture></a>
 </p>
 
@@ -109,7 +109,7 @@ File names are the same in both folders, so swapping `/v2/` for `/v1/` in an add
 
 ## Results
 
-<img src="charts/time-vs-size.svg?v=895dcaec" width="100%" alt="Scatter plot of time against HTML size for nine models, with an arrow from each v1 build to its v2 revision">
+<img src="charts/time-vs-size.svg" width="100%" alt="Scatter plot of time against HTML size for nine models, with an arrow from each v1 build to its v2 revision">
 
 <!-- results:start -->
 | Model | Made by | Effort | v1 build | v2 revision | v1 (KB) | v2 (KB) | Plan | v1 quota | v2 quota |

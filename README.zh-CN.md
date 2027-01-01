@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://liwang2013.github.io/christmas-snow-globe/?lang=zh"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="screenshots/banner-zh-still.webp?v=17380c7b">
-    <img src="screenshots/banner-zh.webp?v=d5f89d3c" width="100%" alt="九颗圣诞雪球的幻灯片，每个 AI 模型一颗。点击打开在线画廊。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="screenshots/banner-zh-still.webp">
+    <img src="screenshots/banner-zh.webp" width="100%" alt="九颗圣诞雪球的幻灯片，每个 AI 模型一颗。点击打开在线画廊。">
   </picture></a>
 </p>
 
@@ -109,7 +109,7 @@ v2 提示词保留了 v1 的全部要求，并新增：
 
 ## 结果
 
-<img src="charts/time-vs-size.zh-CN.svg?v=56d1acef" width="100%" alt="九个模型的耗时与 HTML 大小散点图，箭头从 v1 指向 v2">
+<img src="charts/time-vs-size.zh-CN.svg" width="100%" alt="九个模型的耗时与 HTML 大小散点图，箭头从 v1 指向 v2">
 
 <!-- results:start -->
 | 模型 | 厂商 | 思考强度 | v1 生成耗时 | v2 修改耗时 | v1 (KB) | v2 (KB) | 订阅档位 | v1 周额度 | v2 周额度 |
