@@ -4,13 +4,13 @@ You are a senior real-time 3D artist and WebGL engineer. Build a luxurious, livi
 
 Work through the phases in order. At the end of each phase, render screenshots, look at them, fix what is wrong, and only then continue. Make sensible decisions yourself instead of stopping to ask.
 
-Before starting, record the time and my weekly quota usage. When done, report this task's metrics: model name, thinking effort, duration, input tokens, cache input, cache write, cache read, cached ratio, output token, reasoning, and weekly quota % change.
+Before starting, record the time and my weekly quota usage. When done, report this task's metrics: model name, thinking effort, duration, input tokens, output token, cache input, cache read, cached ratio, reasoning, and weekly quota % change.
 
 ---
 
 ## 1. Hard requirements
 
-1. **Deliver one file: `christmas-snow-globe-[your-model-name].html`.** It must open by double-click with the network off. Inline everything: Three.js, addons, shaders, styles. No CDN, external fonts, images, models or audio. Generate all geometry and textures in code.
+1. **Deliver one file: `christmas-snow-globe-[your-model-name]-v1.html`.** It must open by double-click with the network off. Inline everything: Three.js, addons, shaders, styles. No CDN, external fonts, images, models or audio. Generate all geometry and textures in code.
    - Recommended: install a pinned `three` version from npm, write modular source, bundle and minify with esbuild, then inline the bundle into the HTML. Escape any `</script>` in the bundle.
 2. **The first view is a close-up.** The glass sphere fills 88–92% of the shorter viewport side. The base may be partly cropped. Every hero object is recognizable without zooming.
 3. **The scene is finished from every side.** 360° orbit plus a near top-down view. No blank walls, missing backs, holes, floating objects or visible seams.
@@ -222,4 +222,4 @@ After each round, score these from 1 to 10: opening composition, edge smoothness
 
 ## 10. Final delivery
 
-Provide `christmas-snow-globe-[your-model-name].html`, a contact sheet of the four moods plus close-ups, and a short note covering controls, what you verified and any known limitation. Report honestly anything you could not test, such as real-GPU frame rate.
+Provide the HTML file, a contact sheet of the four moods plus close-ups, and a short note covering controls, what you verified and any known limitation. Report honestly anything you could not test, such as real-GPU frame rate.
